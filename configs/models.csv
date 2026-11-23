@@ -1,0 +1,8 @@
+model_key;family;params_b;quant;hf_repo;sha256;size_bytes;gguf_file
+qwen3-1.7b;Qwen3;1.7;Q8_0;Qwen/Qwen3-1.7B-GGUF;061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a;1834426016;Qwen3-1.7B-Q8_0.gguf
+qwen3-4b;Qwen3;4.0;Q8_0;Qwen/Qwen3-4B-GGUF;8c2f07f26af9747e41988551106f149b03eb9b5cb6df636027b6bf6278473300;4280404704;Qwen3-4B-Q8_0.gguf
+qwen3-8b;Qwen3;8.0;Q8_0;Qwen/Qwen3-8B-GGUF;408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6;8709518112;Qwen3-8B-Q8_0.gguf
+qwen3-vl-8b;Qwen3-VL;8.0;Q8_0;Qwen/Qwen3-VL-8B-Instruct-GGUF;0d264b3941185d00a74f75c4245521dae088ff1efc90ab8d1754e83f5844adb0;8709519456;Qwen3VL-8B-Instruct-Q8_0.gguf
+qwen3-14b;Qwen3;14.0;Q4_K_M;Qwen/Qwen3-14B-GGUF;500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0;9001752960;Qwen3-14B-Q4_K_M.gguf
+qwen2.5-7b;Qwen2.5;7.0;Q4_K_M;bartowski/Qwen2.5-7B-Instruct-GGUF;aacd3d7fffa5c7a3ddc550fb1d865b1aa5fd71ab3d1337a3e003909efa4e6210;4683073440;qwen2.5-7b-instruct.Q4_K_M.gguf
+gemma3-12b;Gemma-3;12.0;Q4_K_M;ggml-org/gemma-3-12b-it-GGUF;7bb69bff3f48a7b642355d64a90e481182a7794707b3133890646b1efa778ff5;7300574976;gemma-3-12b-it-Q4_K_M.gguf

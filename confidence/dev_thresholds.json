@@ -1,0 +1,54 @@
+{
+  "hybrid_dev": {
+    "n_cx": 106,
+    "answered_cx": 94,
+    "cov_dev_cx": 0.886792,
+    "n_c": 53,
+    "answered_c": 47,
+    "cov_dev_c": 0.886792
+  },
+  "models": {
+    "gemma3-12b": {
+      "tau_dev_cx": 0.97411296,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.99991288,
+      "achieved_dev_cov_c": 0.886792
+    },
+    "qwen2.5-7b": {
+      "tau_dev_cx": 0.98017187,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.9995255,
+      "achieved_dev_cov_c": 0.886792
+    },
+    "qwen3-1.7b": {
+      "tau_dev_cx": 1.0,
+      "achieved_dev_cov_cx": 0.933962,
+      "tau_dev_c": 1.0,
+      "achieved_dev_cov_c": 0.981132
+    },
+    "qwen3-14b": {
+      "tau_dev_cx": 0.99900033,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.99998213,
+      "achieved_dev_cov_c": 0.886792
+    },
+    "qwen3-4b": {
+      "tau_dev_cx": 0.81836343,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.99999818,
+      "achieved_dev_cov_c": 0.886792
+    },
+    "qwen3-8b": {
+      "tau_dev_cx": 0.97045633,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.98121533,
+      "achieved_dev_cov_c": 0.886792
+    },
+    "qwen3-vl-8b": {
+      "tau_dev_cx": 0.9893032,
+      "achieved_dev_cov_cx": 0.886792,
+      "tau_dev_c": 0.98271351,
+      "achieved_dev_cov_c": 0.886792
+    }
+  }
+}

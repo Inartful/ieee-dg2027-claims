@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+<rect width="1280" height="520" fill="#ffffff"/>
+<text x="340.0" y="27.0" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="central">(a) Contradiction Detection (Recall X, n = 160)</text>
+<text x="31.0" y="227.5" transform="rotate(-90 31.0 227.5)" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="central">Recall on X (%)</text>
+<line x1="85.0" y1="400.0" x2="595.0" y2="400.0" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="400.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">0</text>
+<line x1="85.0" y1="334.3" x2="595.0" y2="334.3" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="334.3" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">20</text>
+<line x1="85.0" y1="268.6" x2="595.0" y2="268.6" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="268.6" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">40</text>
+<line x1="85.0" y1="202.9" x2="595.0" y2="202.9" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="202.9" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">60</text>
+<line x1="85.0" y1="137.1" x2="595.0" y2="137.1" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="137.1" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">80</text>
+<line x1="85.0" y1="71.4" x2="595.0" y2="71.4" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="75.0" y="71.4" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">100</text>
+<rect x="85.0" y="55.0" width="510.0" height="345.0" fill="none" stroke="#464646" stroke-width="1.3"/>
+<line x1="127.0" y1="400.0" x2="127.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="127.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-1.7B</text>
+<text x="127.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="198.0" y1="400.0" x2="198.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="198.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-4B</text>
+<text x="198.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="269.0" y1="400.0" x2="269.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="269.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q2.5-7B</text>
+<text x="269.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="340.0" y1="400.0" x2="340.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="340.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-8B</text>
+<text x="340.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="411.0" y1="400.0" x2="411.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="411.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-VL-8B</text>
+<text x="411.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="482.0" y1="400.0" x2="482.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="482.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">G3-12B</text>
+<text x="482.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="553.0" y1="400.0" x2="553.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="553.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-14B</text>
+<text x="553.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="85.0" y1="128.9" x2="595.0" y2="128.9" stroke="#009e73" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="589.0" y="139.9" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#009e73" text-anchor="end" dominant-baseline="central">Regex+Glue [Norm] (82.5%)</text>
+<line x1="127.0" y1="400.0" x2="198.0" y2="278.8" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="198.0" y1="278.8" x2="340.0" y2="202.9" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="340.0" y1="202.9" x2="553.0" y2="194.6" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="127.0" y1="163.8" x2="198.0" y2="174.1" stroke="#56b4e9" stroke-width="2.4"/>
+<line x1="198.0" y1="174.1" x2="340.0" y2="172.1" stroke="#56b4e9" stroke-width="2.4"/>
+<line x1="340.0" y1="172.1" x2="553.0" y2="157.7" stroke="#56b4e9" stroke-width="2.4"/>
+<line x1="127.0" y1="98.1" x2="198.0" y2="110.5" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="198.0" y1="110.5" x2="340.0" y2="108.4" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="340.0" y1="108.4" x2="553.0" y2="98.1" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="132.0" y1="400.0" x2="132.0" y2="400.0" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="132.0" cy="400.0" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="122.5" y="159.3" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="122.0" y1="122.0" x2="122.0" y2="80.0" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="122.0,92.3 127.8,98.1 122.0,103.9 116.2,98.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="122.0" y="72.0" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">91.9</text>
+<line x1="203.0" y1="344.3" x2="203.0" y2="211.9" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="203.0" cy="278.8" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="193.5" y="169.6" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="193.0" y1="133.8" x2="193.0" y2="87.9" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="193.0,104.7 198.8,110.5 193.0,116.3 187.2,110.5" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="193.0" y="79.9" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">88.1</text>
+<line x1="274.0" y1="396.2" x2="274.0" y2="356.0" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="274.0" cy="379.5" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="264.5" y="165.5" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="264.0" y1="133.0" x2="264.0" y2="89.8" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="264.0,102.6 269.8,108.4 264.0,114.2 258.2,108.4" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="264.0" y="81.8" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">88.8</text>
+<line x1="345.0" y1="227.0" x2="345.0" y2="170.4" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="345.0" cy="202.9" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="335.5" y="167.6" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="335.0" y1="128.9" x2="335.0" y2="87.9" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="335.0,102.6 340.8,108.4 335.0,114.2 329.2,108.4" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="335.0" y="79.9" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">88.8</text>
+<line x1="416.0" y1="196.7" x2="416.0" y2="134.7" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="416.0" cy="167.9" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="406.5" y="161.4" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="406.0" y1="131.4" x2="406.0" y2="82.8" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="406.0,100.5 411.8,106.3 406.0,112.1 400.2,106.3" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="406.0" y="74.8" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">89.4</text>
+<line x1="487.0" y1="362.8" x2="487.0" y2="225.5" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="487.0" cy="301.4" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="477.5" y="161.4" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="477.0" y1="124.2" x2="477.0" y2="81.3" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="477.0,96.4 482.8,102.2 477.0,108.0 471.2,102.2" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="477.0" y="73.3" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">90.6</text>
+<line x1="558.0" y1="224.0" x2="558.0" y2="157.2" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="558.0" cy="194.6" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="548.5" y="153.2" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="548.0" y1="117.8" x2="548.0" y2="79.5" stroke="#0072b2" stroke-width="1.3"/>
+<polygon points="548.0,92.3 553.8,98.1 548.0,103.9 542.2,98.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="548.0" y="71.5" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#0072b2" text-anchor="middle" dominant-baseline="central">91.9</text>
+<text x="970.0" y="27.0" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="central">(b) Consistent False-Alarm Rate (FAR C, n = 160)</text>
+<text x="661.0" y="227.5" transform="rotate(-90 661.0 227.5)" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="central">False Alarms on C (%)</text>
+<line x1="715.0" y1="400.0" x2="1225.0" y2="400.0" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="705.0" y="400.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">0</text>
+<line x1="715.0" y1="328.1" x2="1225.0" y2="328.1" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="705.0" y="328.1" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">5</text>
+<line x1="715.0" y1="256.2" x2="1225.0" y2="256.2" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="705.0" y="256.2" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">10</text>
+<line x1="715.0" y1="184.4" x2="1225.0" y2="184.4" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="705.0" y="184.4" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">15</text>
+<line x1="715.0" y1="112.5" x2="1225.0" y2="112.5" stroke="#e4e8ee" stroke-width="1.0"/>
+<text x="705.0" y="112.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="end" dominant-baseline="central">20</text>
+<rect x="715.0" y="55.0" width="510.0" height="345.0" fill="none" stroke="#464646" stroke-width="1.3"/>
+<line x1="757.0" y1="400.0" x2="757.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="757.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-1.7B</text>
+<text x="757.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="828.0" y1="400.0" x2="828.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="828.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-4B</text>
+<text x="828.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="899.0" y1="400.0" x2="899.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="899.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q2.5-7B</text>
+<text x="899.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="970.0" y1="400.0" x2="970.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="970.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-8B</text>
+<text x="970.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="1041.0" y1="400.0" x2="1041.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="1041.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-VL-8B</text>
+<text x="1041.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q8)</text>
+<line x1="1112.0" y1="400.0" x2="1112.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="1112.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">G3-12B</text>
+<text x="1112.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="1183.0" y1="400.0" x2="1183.0" y2="405.0" stroke="#464646" stroke-width="1.1"/>
+<text x="1183.0" y="412.0" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e1e1e" text-anchor="middle" dominant-baseline="hanging">Q3-14B</text>
+<text x="1183.0" y="426.0" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#5e6670" text-anchor="middle" dominant-baseline="hanging">(Q4)</text>
+<line x1="715.0" y1="355.1" x2="1225.0" y2="355.1" stroke="#009e73" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="721.0" y="345.1" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#009e73" text-anchor="start" dominant-baseline="central">Regex+Glue [Norm] (3.1%)</text>
+<line x1="757.0" y1="400.0" x2="828.0" y2="328.1" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="828.0" y1="328.1" x2="970.0" y2="283.1" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="970.0" y1="283.1" x2="1183.0" y2="337.2" stroke="#d55e00" stroke-width="2.4"/>
+<line x1="757.0" y1="364.1" x2="828.0" y2="364.1" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="828.0" y1="364.1" x2="970.0" y2="364.1" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="970.0" y1="364.1" x2="1183.0" y2="364.1" stroke="#0072b2" stroke-width="2.4"/>
+<line x1="761.0" y1="400.0" x2="761.0" y2="400.0" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="761.0" cy="400.0" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="753.0,358.6 758.5,364.1 753.0,369.6 747.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="832.0" y1="381.6" x2="832.0" y2="274.2" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="832.0" cy="328.1" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="824.0,358.6 829.5,364.1 824.0,369.6 818.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="903.0" y1="400.0" x2="903.0" y2="346.1" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="903.0" cy="382.0" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="895.0,358.6 900.5,364.1 895.0,369.6 889.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="974.0" y1="355.1" x2="974.0" y2="199.9" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="974.0" cy="283.1" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="966.0,358.6 971.5,364.1 966.0,369.6 960.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="1045.0" y1="267.0" x2="1045.0" y2="134.1" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="1045.0" cy="193.4" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="1037.0,349.6 1042.5,355.1 1037.0,360.6 1031.5,355.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="1116.0" y1="400.0" x2="1116.0" y2="346.1" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="1116.0" cy="382.0" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="1108.0,358.6 1113.5,364.1 1108.0,369.6 1102.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="1187.0" y1="382.8" x2="1187.0" y2="285.0" stroke="#d55e00" stroke-width="1.2"/>
+<circle cx="1187.0" cy="337.2" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="1179.0,358.6 1184.5,364.1 1179.0,369.6 1173.5,364.1" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<rect x="725.0" y="65.0" width="282.0" height="84.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="733.0" y="80.0" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1e1e1e" text-anchor="start" dominant-baseline="central">Paired Quant Control (Q8_0 -&gt; Q4_K_M)</text>
+<text x="733.0" y="99.0" font-family="Arial, sans-serif" font-size="8.8" font-weight="normal" fill="#d55e00" text-anchor="start" dominant-baseline="central">S2 Judge: FA C+D +2.8 pp (p=0.039), 8B FA D 16.7-&gt;25.6%</text>
+<text x="733.0" y="116.0" font-family="Arial, sans-serif" font-size="8.8" font-weight="bold" fill="#0072b2" text-anchor="start" dominant-baseline="central">S3 [Norm]: 406/410 &amp; 405/410 agree (p=1.0)</text>
+<text x="733.0" y="133.0" font-family="Arial, sans-serif" font-size="8.8" font-weight="normal" fill="#5e6670" text-anchor="start" dominant-baseline="central">S3 speedups: 1.42x (4B) &amp; 1.51x (8B), 0.0% FA D</text>
+<polygon points="150.0,472.5 155.5,478.0 150.0,483.5 144.5,478.0" fill="#0072b2" stroke="#ffffff" stroke-width="1.0"/>
+<text x="162.0" y="478.0" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e1e1e" text-anchor="start" dominant-baseline="central">S3 Neuro-Symbolic + Normalized Linker (88.1–91.9% RecX, 2.5–3.1% FAR C)</text>
+<rect x="650.5" y="473.5" width="9.0" height="9.0" fill="#56b4e9" stroke="#ffffff" stroke-width="1.0"/>
+<text x="666.0" y="478.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e1e1e" text-anchor="start" dominant-baseline="central">S3 + Strict Linker (68.8–73.8%)</text>
+<circle cx="890.0" cy="478.0" r="4.8" fill="#d55e00" stroke="#ffffff" stroke-width="1.2"/>
+<text x="902.0" y="478.0" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e1e1e" text-anchor="start" dominant-baseline="central">S2 Direct Judge (0.0–70.6%)</text>
+</svg>

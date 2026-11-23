@@ -1,0 +1,22 @@
+{
+ "frozen_utc": "2026-11-11T12:13:27Z",
+ "prompts": {
+  "s2_judge_system.txt": "54226dff46147cf3af3b30f481a73c511ea42c9015064e5cabb7d3667801d18b",
+  "s2_judge_user.txt": "b3e1c82651196aea918b4515c7474dff626a252c5d1b34f3e0f52a972988912c",
+  "s3_parser_system.txt": "06719e1166cc43397a9ef27e8604c82c34aaae6c30139c35a44fd83cfca2773b",
+  "s3_parser_user.txt": "e4c3aea0b3097a5a687213ad069568112afe6efb7219088a00f98924bd4fe81d"
+ },
+ "code": {
+  "_build/claims_bench_systems.py": "27ecdaf49614043cebf5178630136aaf848917a609e88ff87adc74255f7b4fe1",
+  "_build/claims.py": "849a1c34aa1878636b5f1fbd67ebf785d5cf47d4a960a1cf4903bd7680be79ea"
+ },
+ "llm": {
+  "model": "Qwen3VL-8B-Instruct-Q8_0.gguf",
+  "weights_sha256": "0d264b3941185d00a74f75c4245521dae088ff1efc90ab8d1754e83f5844adb0",
+  "temperature": 0,
+  "seed": 42,
+  "ctx_size": 32768,
+  "note": "ctx raised from frozen 8192: S2 contexts up to ~29k chars overflow 8192; no effect on temp-0 decoding otherwise"
+ },
+ "note": "frozen before any TEST prediction; selected DEV iteration = last for each system"
+}

@@ -1,0 +1,165 @@
+{
+  "code_sha256": "1893519cda56264cd255089a6a40f35e11b9a99697d5fb5d3fd2f3d64157346c",
+  "context_total_table_chars": {
+    "max": 5979,
+    "median": 1524,
+    "min": 478,
+    "n": 544,
+    "p90": 5979,
+    "share_over_6000": 0.0
+  },
+  "created_utc": "2026-11-11T08:32:32Z",
+  "design": {
+    "cap_cx": 45,
+    "cap_d": 14,
+    "factors": [
+      1.2,
+      1.5,
+      2,
+      3,
+      5,
+      10
+    ],
+    "min_shift": 0.1,
+    "mut_weights": [
+      [
+        "factor",
+        0.6
+      ],
+      [
+        "unit_slip",
+        0.2
+      ],
+      [
+        "transposition",
+        0.2
+      ]
+    ],
+    "quota": {
+      "dev": {
+        "C": 53,
+        "D": 28,
+        "DK": {
+          "citation": 8,
+          "norm": 8,
+          "other_waterbody": 6,
+          "other_year": 6
+        },
+        "MAXC": 11,
+        "X": 53
+      },
+      "test": {
+        "C": 160,
+        "D": 90,
+        "DK": {
+          "citation": 27,
+          "norm": 27,
+          "other_waterbody": 18,
+          "other_year": 18
+        },
+        "MAXC": 32,
+        "X": 160
+      }
+    },
+    "tol_rel": 0.05
+  },
+  "generated": "# Сгенерировано _build/claims_bench.py, руками не править",
+  "inputs": {
+    "analytes": "04daf6e1cc87e33a42778029fdf8e5850cb3dfe002c9b6f3f31a106be35dcedb",
+    "measurements": "3df45d3bfefb050d8d3e74c587713c54d58a05ccabf2c50d3ed0441c76f95a14",
+    "norms_pdk": "77b8e87199ad9d2457367970fd05b4668d16e44285075cf043ec14a5eaab4db6",
+    "table_passports": "7816ed99aa6ab6d8f0a04f42d9ffeeace1507ec06f0178a54261bf5130c7696d",
+    "water_bodies": "0169747a7906cb179595a64fb506788a63c395f7cde43cdb78eee91a6aa68f23"
+  },
+  "n_context_files": 544,
+  "preregistration": {
+    "amendments": [
+      {
+        "date": "2026-11-11",
+        "n": 1,
+        "sha256_after": "4a7403c053bbf11d65af5e76c0e7311f856e10d3c2e57499123316784231686d"
+      },
+      {
+        "date": "2026-11-11",
+        "n": 2,
+        "note": "clarification: 8 of 10 listed TEST docs have items; no protocol change",
+        "sha256_after": "e96b39e0a760091762c69285263a575d6209526ee0fdfb00119f1613641f684b"
+      }
+    ],
+    "original_sha256": "69dfcf2a38645199c4105049b029890314e2a9bb18888af70cc85124e679658e"
+  },
+  "seed": 20261111,
+  "sentences": {
+    "frozen_utc": "2026-11-11T08:46:14Z",
+    "n": 544,
+    "n_extra_numbers": 140,
+    "n_value_missing": 0,
+    "sha256": "34f109014f2406d7a4c28c73c8ffd06eea01f6a77a1ffff4afd749602ccc6c2d"
+  },
+  "separability": {
+    "first_digit": {
+      "dev_fit_test_balanced_acc": 0.4875,
+      "in_sample_balanced_acc": 0.5258
+    },
+    "log10_value": {
+      "dev_fit_test_balanced_acc": 0.5094,
+      "in_sample_balanced_acc": 0.5305
+    },
+    "n_chars": {
+      "dev_fit_test_balanced_acc": 0.5281,
+      "in_sample_balanced_acc": 0.5399
+    },
+    "n_decimals": {
+      "dev_fit_test_balanced_acc": 0.5219,
+      "in_sample_balanced_acc": 0.5329
+    },
+    "n_sig_digits": {
+      "dev_fit_test_balanced_acc": 0.5062,
+      "in_sample_balanced_acc": 0.5235
+    },
+    "plausibility_abs_log10_vs_analyte_median": {
+      "dev_fit_test_balanced_acc": 0.7,
+      "in_sample_balanced_acc": 0.7113
+    }
+  },
+  "sha256": {
+    "labels.csv": "935cbf4fa11a8364a7a48a32f46a4ec1d3de1f3e881d973490dfd3dffe392059",
+    "slots.csv": "ca5dd6b1a699d65b6949e85158c5e8507e9bc314435b3e3776cbee23b4a55d8e",
+    "writer_brief.csv": "8bc7ade50bb94821590bcab5f8fd7f712af42f65256058f8ae9a25ea0b5b9ea7"
+  },
+  "sha256_context_dir": "5887523b76ad60f909aea3c6b3132560c036770ae2c80bddaba1eac3881c48c9",
+  "splits": {
+    "dev": {
+      "docs": [
+        "D02",
+        "D05",
+        "D06",
+        "D08"
+      ],
+      "n": {
+        "C": 53,
+        "D": 28,
+        "X": 53
+      }
+    },
+    "test": {
+      "docs": [
+        "D01",
+        "D03",
+        "O001",
+        "D04",
+        "D07",
+        "O002",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "n": {
+        "C": 160,
+        "D": 90,
+        "X": 160
+      }
+    }
+  }
+}

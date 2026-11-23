@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "total_violations": 0,
+  "files_checked": {
+    "train.jsonl": 3200,
+    "train_50.jsonl": 1600,
+    "train_25.jsonl": 800,
+    "train_nodist.jsonl": 2627,
+    "val_dev.jsonl": 134
+  },
+  "reference_counts": {
+    "test_docs": 10,
+    "test_measurement_ids": 1577,
+    "test_normalized_sentences": 820,
+    "test_only_water_bodies": 145,
+    "test_only_sites": 92
+  },
+  "checks": {
+    "no_test_doc_id": {
+      "violations": 0,
+      "samples": []
+    },
+    "no_test_measurement_id": {
+      "violations": 0,
+      "samples": []
+    },
+    "no_test_sentence_overlap": {
+      "violations": 0,
+      "samples": []
+    },
+    "no_test_only_wb_or_site": {
+      "violations": 0,
+      "samples": []
+    },
+    "no_test_wb_in_train_strict": {
+      "violations": 0,
+      "samples": []
+    },
+    "no_val_dev_train_overlap": {
+      "violations": 0,
+      "samples": []
+    },
+    "valid_schema": {
+      "violations": 0,
+      "samples": []
+    }
+  }
+}

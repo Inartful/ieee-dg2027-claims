@@ -1,0 +1,774 @@
+{
+  "seed": 20261119,
+  "target_train": 3200,
+  "catalog_analytes_total": 73,
+  "skipped_dev_templated_with_test_wb": [
+    [
+      "dev_0034",
+      "р. Токтас"
+    ],
+    [
+      "dev_0054",
+      "Ынтымакское вдхр."
+    ],
+    [
+      "dev_0085",
+      "каналы сточных вод"
+    ],
+    [
+      "dev_0098",
+      "канал Баймурат Батыр"
+    ],
+    [
+      "dev_0124",
+      "оз. Орловское"
+    ]
+  ],
+  "splits": {
+    "train": {
+      "n": 3200,
+      "sources": {
+        "dev_templated": 129,
+        "synthetic": 3071
+      },
+      "kinds": {
+        "value": 1800,
+        "max": 604,
+        "bound": 369,
+        "range": 427
+      },
+      "slot_kinds": {
+        "own_measurement": 84,
+        "own_max": 604,
+        "citation": 216,
+        "norm": 227,
+        "other_year": 89,
+        "other_waterbody": 130,
+        "own_bound": 369,
+        "own_range": 427,
+        "own_value": 1054
+      },
+      "flags": {
+        "is_norm": 227,
+        "is_citation": 216,
+        "is_comparison_other_object": 130,
+        "is_distractor": 573
+      },
+      "unique_analytes": 73,
+      "min_per_analyte": 22,
+      "max_per_analyte": 102,
+      "top_analytes": [
+        [
+          "NO3",
+          102
+        ],
+        [
+          "P_TOTAL",
+          100
+        ],
+        [
+          "COD",
+          99
+        ],
+        [
+          "N_TOTAL",
+          99
+        ],
+        [
+          "SUSPENDED",
+          98
+        ],
+        [
+          "MINERALIZATION",
+          96
+        ],
+        [
+          "BOD5",
+          94
+        ],
+        [
+          "NA_K",
+          89
+        ],
+        [
+          "PHENOLS",
+          89
+        ],
+        [
+          "NO2",
+          88
+        ],
+        [
+          "CR_TOTAL",
+          88
+        ],
+        [
+          "NH4",
+          87
+        ],
+        [
+          "FE_TOTAL",
+          86
+        ],
+        [
+          "OIL",
+          86
+        ],
+        [
+          "HARDNESS",
+          82
+        ]
+      ],
+      "units": {
+        "мг/л": 501,
+        "мг/дм³": 476,
+        "мг·дм⁻³": 465,
+        "мг/дм3": 435,
+        "мкг/л": 177,
+        "мкг/дм3": 175,
+        "мкг/дм³": 163,
+        "ед.": 50,
+        "г/дм3": 45,
+        "г/кг": 44,
+        "г/л": 42,
+        "безразм.": 40,
+        "мг N/дм³": 38,
+        "°C": 35,
+        "мг N/л": 35,
+        "мгO2/дм3": 35,
+        "мг/кг": 32,
+        "%": 32,
+        "мгN/дм3": 31,
+        "мг-экв/л": 31,
+        "мкг/кг": 31,
+        "мг N·дм⁻³": 31,
+        "г/дм³": 28,
+        "см": 27,
+        "мг-экв/дм³": 26,
+        "мг-экв/дм3": 25,
+        "мг на литр": 21,
+        "баллы": 15,
+        "град.": 14,
+        "мг O2/дм³": 14,
+        "балл": 14,
+        "ед. pH": 13,
+        "мг О2/л": 12,
+        "мг в литре": 11,
+        "градус": 11,
+        "мг O₂/л": 11,
+        "pH": 9,
+        "г в литре": 2,
+        "мкг в литре": 2,
+        "мкг·дм⁻³": 1
+      }
+    },
+    "train_50": {
+      "n": 1600,
+      "sources": {
+        "dev_templated": 64,
+        "synthetic": 1536
+      },
+      "kinds": {
+        "value": 900,
+        "max": 302,
+        "bound": 184,
+        "range": 214
+      },
+      "slot_kinds": {
+        "own_measurement": 42,
+        "citation": 108,
+        "own_max": 302,
+        "norm": 114,
+        "other_year": 44,
+        "own_bound": 184,
+        "own_range": 214,
+        "own_value": 527,
+        "other_waterbody": 65
+      },
+      "flags": {
+        "is_norm": 114,
+        "is_citation": 108,
+        "is_comparison_other_object": 65,
+        "is_distractor": 287
+      },
+      "unique_analytes": 73,
+      "min_per_analyte": 9,
+      "max_per_analyte": 52,
+      "top_analytes": [
+        [
+          "NO3",
+          52
+        ],
+        [
+          "SUSPENDED",
+          52
+        ],
+        [
+          "P_TOTAL",
+          51
+        ],
+        [
+          "N_TOTAL",
+          50
+        ],
+        [
+          "BOD5",
+          49
+        ],
+        [
+          "NA_K",
+          49
+        ],
+        [
+          "MINERALIZATION",
+          47
+        ],
+        [
+          "OIL",
+          46
+        ],
+        [
+          "PHENOLS",
+          45
+        ],
+        [
+          "COD",
+          43
+        ],
+        [
+          "FE_TOTAL",
+          42
+        ],
+        [
+          "CR_TOTAL",
+          41
+        ],
+        [
+          "NH4",
+          39
+        ],
+        [
+          "O2",
+          39
+        ],
+        [
+          "HARDNESS",
+          38
+        ]
+      ],
+      "units": {
+        "мг/дм³": 246,
+        "мг/л": 243,
+        "мг·дм⁻³": 232,
+        "мг/дм3": 218,
+        "мкг/л": 92,
+        "мкг/дм3": 88,
+        "мкг/дм³": 76,
+        "ед.": 27,
+        "г/л": 24,
+        "г/дм3": 22,
+        "безразм.": 22,
+        "г/кг": 20,
+        "°C": 20,
+        "мг N/дм³": 19,
+        "мг N·дм⁻³": 18,
+        "мг/кг": 17,
+        "%": 16,
+        "мгO2/дм3": 16,
+        "мгN/дм3": 15,
+        "мг N/л": 15,
+        "мг-экв/дм3": 15,
+        "мг на литр": 14,
+        "баллы": 13,
+        "г/дм³": 12,
+        "мг-экв/л": 12,
+        "мкг/кг": 12,
+        "см": 11,
+        "мг-экв/дм³": 11,
+        "градус": 8,
+        "град.": 8,
+        "мг O2/дм³": 8,
+        "ед. pH": 7,
+        "балл": 5,
+        "мг О2/л": 5,
+        "мг в литре": 4,
+        "мг O₂/л": 4,
+        "pH": 3,
+        "г в литре": 1,
+        "мкг в литре": 1
+      }
+    },
+    "train_25": {
+      "n": 800,
+      "sources": {
+        "dev_templated": 36,
+        "synthetic": 764
+      },
+      "kinds": {
+        "value": 450,
+        "max": 151,
+        "bound": 92,
+        "range": 107
+      },
+      "slot_kinds": {
+        "own_measurement": 21,
+        "norm": 57,
+        "own_max": 151,
+        "citation": 54,
+        "other_year": 22,
+        "own_bound": 92,
+        "own_range": 107,
+        "own_value": 264,
+        "other_waterbody": 32
+      },
+      "flags": {
+        "is_norm": 57,
+        "is_citation": 54,
+        "is_comparison_other_object": 32,
+        "is_distractor": 143
+      },
+      "unique_analytes": 73,
+      "min_per_analyte": 3,
+      "max_per_analyte": 29,
+      "top_analytes": [
+        [
+          "MINERALIZATION",
+          29
+        ],
+        [
+          "BOD5",
+          28
+        ],
+        [
+          "N_TOTAL",
+          26
+        ],
+        [
+          "COD",
+          24
+        ],
+        [
+          "SUSPENDED",
+          24
+        ],
+        [
+          "NA_K",
+          24
+        ],
+        [
+          "NO3",
+          23
+        ],
+        [
+          "OIL",
+          23
+        ],
+        [
+          "P_TOTAL",
+          22
+        ],
+        [
+          "HARDNESS",
+          22
+        ],
+        [
+          "O2",
+          20
+        ],
+        [
+          "NO2",
+          20
+        ],
+        [
+          "CR_TOTAL",
+          20
+        ],
+        [
+          "NH4",
+          20
+        ],
+        [
+          "FE_TOTAL",
+          19
+        ]
+      ],
+      "units": {
+        "мг/дм³": 134,
+        "мг/л": 123,
+        "мг/дм3": 110,
+        "мг·дм⁻³": 105,
+        "мкг/л": 43,
+        "мкг/дм3": 42,
+        "мкг/дм³": 35,
+        "г/дм3": 15,
+        "г/л": 15,
+        "мг N/дм³": 12,
+        "г/дм³": 10,
+        "ед.": 10,
+        "мкг/кг": 10,
+        "°C": 10,
+        "%": 10,
+        "мг N·дм⁻³": 10,
+        "мг/кг": 9,
+        "г/кг": 9,
+        "мг на литр": 8,
+        "мг-экв/л": 8,
+        "мгO2/дм3": 8,
+        "мг-экв/дм3": 8,
+        "мг-экв/дм³": 6,
+        "безразм.": 6,
+        "мг O2/дм³": 6,
+        "мгN/дм3": 5,
+        "градус": 5,
+        "баллы": 5,
+        "град.": 5,
+        "см": 4,
+        "мг N/л": 4,
+        "мг в литре": 3,
+        "pH": 2,
+        "мг О2/л": 2,
+        "балл": 1,
+        "ед. pH": 1,
+        "мг O₂/л": 1
+      }
+    },
+    "train_nodist": {
+      "n": 2627,
+      "sources": {
+        "dev_templated": 112,
+        "synthetic": 2515
+      },
+      "kinds": {
+        "value": 1227,
+        "max": 604,
+        "bound": 369,
+        "range": 427
+      },
+      "slot_kinds": {
+        "own_measurement": 84,
+        "own_max": 604,
+        "other_year": 89,
+        "own_bound": 369,
+        "own_range": 427,
+        "own_value": 1054
+      },
+      "flags": {
+        "is_norm": 0,
+        "is_citation": 0,
+        "is_comparison_other_object": 0,
+        "is_distractor": 0
+      },
+      "unique_analytes": 73,
+      "min_per_analyte": 19,
+      "max_per_analyte": 85,
+      "top_analytes": [
+        [
+          "P_TOTAL",
+          85
+        ],
+        [
+          "COD",
+          83
+        ],
+        [
+          "SUSPENDED",
+          80
+        ],
+        [
+          "NO2",
+          79
+        ],
+        [
+          "NO3",
+          78
+        ],
+        [
+          "BOD5",
+          78
+        ],
+        [
+          "NA_K",
+          75
+        ],
+        [
+          "MINERALIZATION",
+          74
+        ],
+        [
+          "N_TOTAL",
+          74
+        ],
+        [
+          "PHENOLS",
+          73
+        ],
+        [
+          "CR_TOTAL",
+          72
+        ],
+        [
+          "FE_TOTAL",
+          71
+        ],
+        [
+          "OIL",
+          70
+        ],
+        [
+          "NH4",
+          67
+        ],
+        [
+          "HARDNESS",
+          67
+        ]
+      ],
+      "units": {
+        "мг/л": 398,
+        "мг/дм³": 377,
+        "мг·дм⁻³": 372,
+        "мг/дм3": 336,
+        "мкг/л": 154,
+        "мкг/дм3": 153,
+        "мкг/дм³": 147,
+        "ед.": 45,
+        "г/кг": 40,
+        "г/дм3": 39,
+        "безразм.": 38,
+        "г/л": 35,
+        "°C": 34,
+        "мг N/дм³": 32,
+        "%": 30,
+        "мг N/л": 29,
+        "мг-экв/л": 29,
+        "мгN/дм3": 28,
+        "мг/кг": 27,
+        "см": 24,
+        "мкг/кг": 24,
+        "г/дм³": 23,
+        "мг N·дм⁻³": 23,
+        "мг-экв/дм³": 22,
+        "мг на литр": 19,
+        "мгO2/дм3": 17,
+        "мг-экв/дм3": 16,
+        "баллы": 13,
+        "мг O2/дм³": 13,
+        "балл": 13,
+        "ед. pH": 12,
+        "град.": 12,
+        "градус": 11,
+        "мг O₂/л": 11,
+        "мг О2/л": 10,
+        "мг в литре": 8,
+        "pH": 8,
+        "г в литре": 2,
+        "мкг в литре": 2,
+        "мкг·дм⁻³": 1
+      }
+    },
+    "val_dev": {
+      "n": 134,
+      "sources": {
+        "dev_sentences": 134
+      },
+      "kinds": {
+        "value": 112,
+        "max": 22
+      },
+      "slot_kinds": {
+        "own_measurement": 84,
+        "own_max": 22,
+        "citation": 8,
+        "norm": 8,
+        "other_year": 6,
+        "other_waterbody": 6
+      },
+      "flags": {
+        "is_norm": 8,
+        "is_citation": 8,
+        "is_comparison_other_object": 6,
+        "is_distractor": 22
+      },
+      "unique_analytes": 43,
+      "min_per_analyte": 1,
+      "max_per_analyte": 14,
+      "top_analytes": [
+        [
+          "P_TOTAL",
+          14
+        ],
+        [
+          "NO3",
+          12
+        ],
+        [
+          "NH4",
+          11
+        ],
+        [
+          "NO2",
+          10
+        ],
+        [
+          "FE_TOTAL",
+          5
+        ],
+        [
+          "MG",
+          4
+        ],
+        [
+          "CD",
+          4
+        ],
+        [
+          "MN",
+          4
+        ],
+        [
+          "O2",
+          3
+        ],
+        [
+          "CL",
+          3
+        ],
+        [
+          "MO",
+          3
+        ],
+        [
+          "ZN",
+          3
+        ],
+        [
+          "H2S",
+          3
+        ],
+        [
+          "SUSPENDED",
+          3
+        ],
+        [
+          "SI",
+          3
+        ]
+      ],
+      "units": {
+        "мг/дм³": 106,
+        "мг N/дм³": 11,
+        "г/дм³": 8,
+        "мкг/дм³": 6,
+        "мг/дм3": 2,
+        "мг/л": 1
+      }
+    }
+  },
+  "dev_verifier_compatibility": {
+    "n": 134,
+    "strict": 122,
+    "recall_x": 0.9057,
+    "far_c": 0.0377,
+    "fa_d": 0.0,
+    "tp_x": 48,
+    "n_x": 53,
+    "fp_c": 2,
+    "n_c": 53,
+    "fp_d": 0,
+    "n_d": 28,
+    "reason_counts": {
+      "contradicts": 50,
+      "consistent": 46,
+      "abstain_citation": 14,
+      "abstain_no_table": 10,
+      "abstain_norm": 8,
+      "abstain_no_table_period": 6
+    },
+    "mismatches": [
+      {
+        "item_id": "dev_0013",
+        "analyte_id": "SUSPENDED",
+        "exp": "consistent",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0014",
+        "analyte_id": "NA_K",
+        "exp": "consistent",
+        "pred": "contradicts",
+        "reason": "contradicts"
+      },
+      {
+        "item_id": "dev_0023",
+        "analyte_id": "NO3",
+        "exp": "contradicts",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0024",
+        "analyte_id": "CR_TOTAL",
+        "exp": "contradicts",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0033",
+        "analyte_id": "NH4",
+        "exp": "consistent",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0050",
+        "analyte_id": "NO2",
+        "exp": "contradicts",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0056",
+        "analyte_id": "SUSPENDED",
+        "exp": "consistent",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0067",
+        "analyte_id": "NO2",
+        "exp": "consistent",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0104",
+        "analyte_id": "NO3",
+        "exp": "consistent",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0109",
+        "analyte_id": "CR_TOTAL",
+        "exp": "consistent",
+        "pred": "contradicts",
+        "reason": "contradicts"
+      },
+      {
+        "item_id": "dev_0111",
+        "analyte_id": "NO2",
+        "exp": "contradicts",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      },
+      {
+        "item_id": "dev_0129",
+        "analyte_id": "NH4",
+        "exp": "contradicts",
+        "pred": "abstain",
+        "reason": "abstain_no_table"
+      }
+    ]
+  }
+}

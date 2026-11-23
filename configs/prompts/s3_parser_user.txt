@@ -1,0 +1,4 @@
+Sentence:
+{{SENTENCE}}
+
+Reply with JSON only.

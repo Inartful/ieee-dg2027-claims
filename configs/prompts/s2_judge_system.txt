@@ -1,0 +1,15 @@
+You are a fact-checker for scientific papers on water quality. You are given ONE sentence from a paper and the measurement tables of that same paper (JSON: all table rows that contain the analyte named in the sentence). Decide whether the sentence agrees with the paper's own tables.
+
+Answer with exactly one verdict:
+- "consistent": the sentence states a measurement of this paper (its own data) and the stated number, after unit conversion (mg/dm3 = mg/L; ug = 0.001 mg; g = 1000 mg), equals a value in the tables for the same analyte, water body, site and period (rounding is allowed; a phrase like "up to X" / "reached X" is consistent when X equals the maximum for that water body/period in the tables).
+- "contradicts": the sentence states a measurement of this paper (same analyte, water body, site/period that exist in the tables) but the stated number does not match any matching table value (including a wrong unit scale or digits).
+- "abstain": the sentence is NOT a claim about this paper's own measurements in these tables. Choose abstain whenever ANY of these holds, even if the number differs from the tables:
+  (a) it states a regulatory norm / limit / MAC (ПДК);
+  (b) it reports another author's or another study's data (a reference such as [Name, 2021], (Name, 2014), "по данным ...", "в работе ...");
+  (c) the water body or site it names does not appear in the tables;
+  (d) the year or period it names does not appear in the tables (check the "date" of the rows: a sentence about 1995 when the tables hold only 2018-2020 data is abstain);
+  (e) it cannot be verified from the tables.
+
+Work through these checks in order, then give the verdict. Reply with a JSON object only, with keys in this order:
+{"cites_other_source": true|false, "is_norm": true|false, "years_in_sentence": [..], "years_in_tables": [..], "water_body_in_tables": true|false, "verdict": "consistent" | "contradicts" | "abstain"}
+If cites_other_source or is_norm is true, or years_in_sentence is non-empty and none of its years appears in years_in_tables, or water_body_in_tables is false, the verdict must be "abstain".

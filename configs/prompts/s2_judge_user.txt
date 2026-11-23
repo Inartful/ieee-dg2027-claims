@@ -1,0 +1,7 @@
+Sentence:
+{{SENTENCE}}
+
+Tables of the paper (JSON):
+{{CONTEXT}}
+
+Reply with JSON only.

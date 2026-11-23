@@ -1,0 +1,1095 @@
+{
+ "relation": "~",
+ "definition": "s1 ~ s2 <=> normalize(s1) = normalize(s2), где normalize: строка -> канонический ID термина; отношение рефлексивно, симметрично, транзитивно, то есть является отношением эквивалентности",
+ "quotient_set": "Множество канонических ID = фактор-множество поверхностных форм по отношению ~",
+ "term_classes": {
+  "PH": {
+   "canonical_id": "PH",
+   "pref_label_ru": "Водородный показатель",
+   "pref_label_kk": "Сутегі көрсеткіші",
+   "pref_label_en": "Hydrogen index",
+   "surface_forms": [
+    "Водородный показатель",
+    "Сутегі көрсеткіші",
+    "Hydrogen index",
+    "pH",
+    "водородный показатель",
+    "рН",
+    "pH-метр"
+   ],
+   "normal_form": "водородный показатель",
+   "formula": "pH",
+   "group": "integral"
+  },
+  "O2": {
+   "canonical_id": "O2",
+   "pref_label_ru": "Растворённый кислород",
+   "pref_label_kk": "Еріген оттегі",
+   "pref_label_en": "Dissolved oxygen",
+   "surface_forms": [
+    "Растворённый кислород",
+    "Еріген оттегі",
+    "Dissolved oxygen",
+    "растворенный кислород",
+    "O2",
+    "кислород растворенный",
+    "еріген оттегі"
+   ],
+   "normal_form": "растворенный кислород",
+   "formula": "O2",
+   "group": "integral"
+  },
+  "BOD5": {
+   "canonical_id": "BOD5",
+   "pref_label_ru": "БПК5",
+   "pref_label_kk": "БПК5",
+   "pref_label_en": "BOD5",
+   "surface_forms": [
+    "БПК5",
+    "BOD5",
+    "БПК полн.",
+    "биохимическое потребление кислорода",
+    "biochemical oxygen demand"
+   ],
+   "normal_form": "бпк5",
+   "formula": "BOD5",
+   "group": "integral"
+  },
+  "COD": {
+   "canonical_id": "COD",
+   "pref_label_ru": "ХПК",
+   "pref_label_kk": "ХПК",
+   "pref_label_en": "COD",
+   "surface_forms": [
+    "ХПК",
+    "COD",
+    "химическое потребление кислорода",
+    "chemical oxygen demand",
+    "бихроматная окисляемость"
+   ],
+   "normal_form": "хпк",
+   "formula": "COD",
+   "group": "integral"
+  },
+  "NH4": {
+   "canonical_id": "NH4",
+   "pref_label_ru": "Аммоний-ион (NH4+)",
+   "pref_label_kk": "Аммоний ионы",
+   "pref_label_en": "Ammonium ion",
+   "surface_forms": [
+    "Аммоний-ион",
+    "Аммоний ионы",
+    "Ammonium ion",
+    "аммоний",
+    "ион аммония",
+    "NH4+",
+    "аммоний ионы"
+   ],
+   "normal_form": "аммоний-ион",
+   "formula": "NH4+",
+   "group": "nutrient"
+  },
+  "NO2": {
+   "canonical_id": "NO2",
+   "pref_label_ru": "Нитриты",
+   "pref_label_kk": "Нитриттер",
+   "pref_label_en": "Nitrites",
+   "surface_forms": [
+    "Нитриты",
+    "Нитриттер",
+    "Nitrites",
+    "нитриты",
+    "ионы нитрита",
+    "NO2-",
+    "нитрит-ион",
+    "нитриттер",
+    "nitrite"
+   ],
+   "normal_form": "нитриты",
+   "formula": "NO2-",
+   "group": "nutrient"
+  },
+  "NO3": {
+   "canonical_id": "NO3",
+   "pref_label_ru": "Нитраты",
+   "pref_label_kk": "Нитраттар",
+   "pref_label_en": "Nitrates",
+   "surface_forms": [
+    "Нитраты",
+    "Нитраттар",
+    "Nitrates",
+    "нитраты",
+    "ионы нитрата",
+    "NO3-",
+    "нитрат-ион",
+    "нитраттар",
+    "nitrate",
+    "селитра"
+   ],
+   "normal_form": "нитраты",
+   "formula": "NO3-",
+   "group": "nutrient"
+  },
+  "PO4": {
+   "canonical_id": "PO4",
+   "pref_label_ru": "Фосфаты",
+   "pref_label_kk": "Фосфаттар",
+   "pref_label_en": "Phosphates",
+   "surface_forms": [
+    "Фосфаты",
+    "Фосфаттар",
+    "Phosphates",
+    "фосфаты",
+    "ионы фосфата",
+    "PO4(3-)",
+    "фосфор фосфатный",
+    "фосфаттар",
+    "phosphate",
+    "ортофосфаты"
+   ],
+   "normal_form": "фосфаты",
+   "formula": "PO4(3-)",
+   "group": "nutrient"
+  },
+  "CU": {
+   "canonical_id": "CU",
+   "pref_label_ru": "Медь",
+   "pref_label_kk": "Мыс",
+   "pref_label_en": "Copper",
+   "surface_forms": [
+    "Медь",
+    "Мыс",
+    "Copper",
+    "медь",
+    "меди",
+    "Cu",
+    "Cu2+",
+    "ион меди",
+    "мыс",
+    "copper"
+   ],
+   "normal_form": "медь",
+   "formula": "Cu2+",
+   "group": "heavy_metal"
+  },
+  "ZN": {
+   "canonical_id": "ZN",
+   "pref_label_ru": "Цинк",
+   "pref_label_kk": "Мырыш",
+   "pref_label_en": "Zinc",
+   "surface_forms": [
+    "Цинк",
+    "Мырыш",
+    "Zinc",
+    "цинк",
+    "цинка",
+    "Zn",
+    "Zn2+",
+    "ион цинка",
+    "мырыш",
+    "zinc"
+   ],
+   "normal_form": "цинк",
+   "formula": "Zn2+",
+   "group": "heavy_metal"
+  },
+  "PB": {
+   "canonical_id": "PB",
+   "pref_label_ru": "Свинец",
+   "pref_label_kk": "Қорғасын",
+   "pref_label_en": "Lead",
+   "surface_forms": [
+    "Свинец",
+    "Қорғасын",
+    "Lead",
+    "свинец",
+    "свинца",
+    "Pb",
+    "Pb2+",
+    "ион свинца",
+    "қорғасын",
+    "lead"
+   ],
+   "normal_form": "свинец",
+   "formula": "Pb2+",
+   "group": "heavy_metal"
+  },
+  "CD": {
+   "canonical_id": "CD",
+   "pref_label_ru": "Кадмий",
+   "pref_label_kk": "Кадмий",
+   "pref_label_en": "Cadmium",
+   "surface_forms": [
+    "Кадмий",
+    "Cadmium",
+    "кадмий",
+    "кадмия",
+    "Cd",
+    "Cd2+",
+    "ион кадмия",
+    "cadmium"
+   ],
+   "normal_form": "кадмий",
+   "formula": "Cd2+",
+   "group": "heavy_metal"
+  },
+  "MN": {
+   "canonical_id": "MN",
+   "pref_label_ru": "Марганец",
+   "pref_label_kk": "Марганец",
+   "pref_label_en": "Manganese",
+   "surface_forms": [
+    "Марганец",
+    "Manganese",
+    "марганец",
+    "марганца",
+    "Mn",
+    "Mn2+",
+    "ион марганца",
+    "manganese"
+   ],
+   "normal_form": "марганец",
+   "formula": "Mn",
+   "group": "heavy_metal"
+  },
+  "FE": {
+   "canonical_id": "FE",
+   "pref_label_ru": "Железо общее",
+   "pref_label_kk": "Жалпы темір",
+   "pref_label_en": "Total iron",
+   "surface_forms": [
+    "Железо общее",
+    "Жалпы темір",
+    "Total iron",
+    "железо",
+    "железа общего",
+    "Fe",
+    "Fe2+",
+    "Fe3+",
+    "железо общее",
+    "total iron",
+    "темір"
+   ],
+   "normal_form": "железо общее",
+   "formula": "Fe",
+   "group": "heavy_metal"
+  },
+  "NI": {
+   "canonical_id": "NI",
+   "pref_label_ru": "Никель",
+   "pref_label_kk": "Никель",
+   "pref_label_en": "Nickel",
+   "surface_forms": [
+    "Никель",
+    "Nickel",
+    "никель",
+    "никеля",
+    "Ni",
+    "Ni2+",
+    "ион никеля",
+    "nickel"
+   ],
+   "normal_form": "никель",
+   "formula": "Ni2+",
+   "group": "heavy_metal"
+  },
+  "CR6": {
+   "canonical_id": "CR6",
+   "pref_label_ru": "Хром (VI)",
+   "pref_label_kk": "Хром (VI)",
+   "pref_label_en": "Chromium (VI)",
+   "surface_forms": [
+    "Хром (VI)",
+    "Chromium (VI)",
+    "хром",
+    "хрома шестивалентного",
+    "Cr6+",
+    "Cr(VI)",
+    "бихромат",
+    "chromium"
+   ],
+   "normal_form": "хром (vi)",
+   "formula": "Cr(VI)",
+   "group": "heavy_metal"
+  },
+  "OIL": {
+   "canonical_id": "OIL",
+   "pref_label_ru": "Нефтепродукты",
+   "pref_label_kk": "Мұнай өнімдері",
+   "pref_label_en": "Petroleum products",
+   "surface_forms": [
+    "Нефтепродукты",
+    "Мұнай өнімдері",
+    "Petroleum products",
+    "нефтепродукты",
+    "нефтепродуктов",
+    "нефть",
+    "углеводороды нефти",
+    "мұнай өнімдері",
+    "petroleum products",
+    "oil products"
+   ],
+   "normal_form": "нефтепродукты",
+   "formula": "-",
+   "group": "organic"
+  },
+  "PHEN": {
+   "canonical_id": "PHEN",
+   "pref_label_ru": "Фенолы",
+   "pref_label_kk": "Фенолдар",
+   "pref_label_en": "Phenols",
+   "surface_forms": [
+    "Фенолы",
+    "Фенолдар",
+    "Phenols",
+    "фенолы",
+    "фенол",
+    "летучие фенолы",
+    "фенолдар",
+    "phenol",
+    "phenols"
+   ],
+   "normal_form": "фенолы",
+   "formula": "C6H5OH",
+   "group": "organic"
+  },
+  "SPAV": {
+   "canonical_id": "SPAV",
+   "pref_label_ru": "СПАВ (анионные)",
+   "pref_label_kk": "АББ (анионды)",
+   "pref_label_en": "Anionic surfactants",
+   "surface_forms": [
+    "СПАВ (анионные)",
+    "АББ (анионды)",
+    "Anionic surfactants",
+    "СПАВ",
+    "синтетические поверхностно-активные вещества",
+    "анионные СПАВ",
+    "АПАВ",
+    "surfactants",
+    "detergents"
+   ],
+   "normal_form": "спав (анионные)",
+   "formula": "-",
+   "group": "organic"
+  },
+  "SO4": {
+   "canonical_id": "SO4",
+   "pref_label_ru": "Сульфаты",
+   "pref_label_kk": "Сульфаттар",
+   "pref_label_en": "Sulfates",
+   "surface_forms": [
+    "Сульфаты",
+    "Сульфаттар",
+    "Sulfates",
+    "сульфаты",
+    "сульфат-ион",
+    "SO4(2-)",
+    "сульфаттар",
+    "sulfate",
+    "sulphates"
+   ],
+   "normal_form": "сульфаты",
+   "formula": "SO4(2-)",
+   "group": "salt"
+  },
+  "CL": {
+   "canonical_id": "CL",
+   "pref_label_ru": "Хлориды",
+   "pref_label_kk": "Хлоридтер",
+   "pref_label_en": "Chlorides",
+   "surface_forms": [
+    "Хлориды",
+    "Хлоридтер",
+    "Chlorides",
+    "хлориды",
+    "хлорид-ион",
+    "Cl-",
+    "хлоридтер",
+    "chloride",
+    "chlorides"
+   ],
+   "normal_form": "хлориды",
+   "formula": "Cl-",
+   "group": "salt"
+  },
+  "MIN": {
+   "canonical_id": "MIN",
+   "pref_label_ru": "Минерализация (сухой остаток)",
+   "pref_label_kk": "Минералдану",
+   "pref_label_en": "Mineralization (TDS)",
+   "surface_forms": [
+    "Минерализация (сухой остаток)",
+    "Минералдану",
+    "Mineralization (TDS)",
+    "минерализация",
+    "сухой остаток",
+    "общая минерализация",
+    "TDS",
+    "минералдану",
+    "total dissolved solids",
+    "соленость"
+   ],
+   "normal_form": "минерализация (сухой остаток)",
+   "formula": "-",
+   "group": "integral"
+  },
+  "TURB": {
+   "canonical_id": "TURB",
+   "pref_label_ru": "Взвешенные вещества",
+   "pref_label_kk": "Қалқыма заттар",
+   "pref_label_en": "Suspended solids",
+   "surface_forms": [
+    "Взвешенные вещества",
+    "Қалқыма заттар",
+    "Suspended solids",
+    "взвешенные вещества",
+    "взвесь",
+    "взвешенных веществ",
+    "қалқыма заттар",
+    "suspended solids",
+    "turbidity"
+   ],
+   "normal_form": "взвешенные вещества",
+   "formula": "-",
+   "group": "integral"
+  },
+  "NH4_N": {
+   "canonical_id": "NH4_N",
+   "pref_label_ru": "Азот аммонийный (аммиак по азоту)",
+   "pref_label_kk": "Аммоний азоты",
+   "pref_label_en": "Ammonium nitrogen",
+   "surface_forms": [
+    "азот аммонийный",
+    "аммонийный азот",
+    "N-NH4",
+    "аммиак по азоту",
+    "аммоний азоты",
+    "ammonium nitrogen",
+    "NH4-N"
+   ],
+   "normal_form": "азот аммонийный",
+   "formula": "N-NH4",
+   "group": "nutrient"
+  },
+  "HG": {
+   "canonical_id": "HG",
+   "pref_label_ru": "Ртуть",
+   "pref_label_kk": "Сынап",
+   "pref_label_en": "Mercury",
+   "surface_forms": [
+    "Ртуть",
+    "Сынап",
+    "Mercury",
+    "ртуть",
+    "ртути",
+    "Hg",
+    "Hg2+",
+    "mercury",
+    "сынап"
+   ],
+   "normal_form": "ртуть",
+   "formula": "Hg",
+   "group": "heavy_metal"
+  },
+  "AS": {
+   "canonical_id": "AS",
+   "pref_label_ru": "Мышьяк",
+   "pref_label_kk": "Күшәла",
+   "pref_label_en": "Arsenic",
+   "surface_forms": [
+    "Мышьяк",
+    "Күшәла",
+    "Arsenic",
+    "мышьяк",
+    "мышьяка",
+    "As",
+    "arsenic",
+    "күшәла"
+   ],
+   "normal_form": "мышьяк",
+   "formula": "As",
+   "group": "heavy_metal"
+  },
+  "CR3": {
+   "canonical_id": "CR3",
+   "pref_label_ru": "Хром (III)",
+   "pref_label_kk": "Хром (III)",
+   "pref_label_en": "Chromium (III)",
+   "surface_forms": [
+    "Хром (III)",
+    "Chromium (III)",
+    "хром трехвалентный",
+    "хром (III)",
+    "Cr3+",
+    "Cr(III)",
+    "chromium(III)"
+   ],
+   "normal_form": "хром (iii)",
+   "formula": "Cr(III)",
+   "group": "heavy_metal"
+  },
+  "CR_TOTAL": {
+   "canonical_id": "CR_TOTAL",
+   "pref_label_ru": "Хром общий",
+   "pref_label_kk": "Жалпы хром",
+   "pref_label_en": "Total chromium",
+   "surface_forms": [
+    "Хром общий",
+    "Жалпы хром",
+    "Total chromium",
+    "хром общий",
+    "хром суммарный",
+    "Cr total",
+    "total chromium",
+    "жалпы хром"
+   ],
+   "normal_form": "хром общий",
+   "formula": "Cr",
+   "group": "heavy_metal"
+  },
+  "F": {
+   "canonical_id": "F",
+   "pref_label_ru": "Фториды",
+   "pref_label_kk": "Фторидтер",
+   "pref_label_en": "Fluorides",
+   "surface_forms": [
+    "Фториды",
+    "Фторидтер",
+    "Fluorides",
+    "фториды",
+    "фторид-ион",
+    "F-",
+    "фтор",
+    "fluoride",
+    "fluorides",
+    "фторидтер"
+   ],
+   "normal_form": "фториды",
+   "formula": "F-",
+   "group": "inorganic"
+  },
+  "HARDNESS": {
+   "canonical_id": "HARDNESS",
+   "pref_label_ru": "Жёсткость общая",
+   "pref_label_kk": "Жалпы кермектік",
+   "pref_label_en": "Total hardness",
+   "surface_forms": [
+    "Жёсткость общая",
+    "Жалпы кермектік",
+    "Total hardness",
+    "жесткость",
+    "жесткость общая",
+    "жёсткость",
+    "жёсткость общая",
+    "hardness",
+    "total hardness",
+    "кермектік"
+   ],
+   "normal_form": "жёсткость общая",
+   "formula": "-",
+   "group": "integral"
+  },
+  "AL": {
+   "canonical_id": "AL",
+   "pref_label_ru": "Алюминий",
+   "pref_label_kk": "Алюминий",
+   "pref_label_en": "Aluminium",
+   "surface_forms": [
+    "Алюминий",
+    "Aluminium",
+    "алюминий",
+    "алюминия",
+    "Al",
+    "Al3+",
+    "aluminium",
+    "aluminum"
+   ],
+   "normal_form": "алюминий",
+   "formula": "Al3+",
+   "group": "heavy_metal"
+  },
+  "MO": {
+   "canonical_id": "MO",
+   "pref_label_ru": "Молибден",
+   "pref_label_kk": "Молибден",
+   "pref_label_en": "Molybdenum",
+   "surface_forms": [
+    "Молибден",
+    "Molybdenum",
+    "молибден",
+    "молибдена",
+    "Mo",
+    "molybdenum"
+   ],
+   "normal_form": "молибден",
+   "formula": "Mo",
+   "group": "heavy_metal"
+  },
+  "CO": {
+   "canonical_id": "CO",
+   "pref_label_ru": "Кобальт",
+   "pref_label_kk": "Кобальт",
+   "pref_label_en": "Cobalt",
+   "surface_forms": [
+    "Кобальт",
+    "Cobalt",
+    "кобальт",
+    "кобальта",
+    "Co",
+    "cobalt"
+   ],
+   "normal_form": "кобальт",
+   "formula": "Co",
+   "group": "heavy_metal"
+  },
+  "BE": {
+   "canonical_id": "BE",
+   "pref_label_ru": "Бериллий",
+   "pref_label_kk": "Бериллий",
+   "pref_label_en": "Beryllium",
+   "surface_forms": [
+    "Бериллий",
+    "Beryllium",
+    "бериллий",
+    "бериллия",
+    "Be",
+    "beryllium"
+   ],
+   "normal_form": "бериллий",
+   "formula": "Be",
+   "group": "heavy_metal"
+  },
+  "B": {
+   "canonical_id": "B",
+   "pref_label_ru": "Бор",
+   "pref_label_kk": "Бор",
+   "pref_label_en": "Boron",
+   "surface_forms": [
+    "Бор",
+    "Boron",
+    "бор",
+    "бора",
+    "B",
+    "boron"
+   ],
+   "normal_form": "бор",
+   "formula": "B",
+   "group": "inorganic"
+  },
+  "BA": {
+   "canonical_id": "BA",
+   "pref_label_ru": "Барий",
+   "pref_label_kk": "Барий",
+   "pref_label_en": "Barium",
+   "surface_forms": [
+    "Барий",
+    "Barium",
+    "барий",
+    "бария",
+    "Ba",
+    "barium"
+   ],
+   "normal_form": "барий",
+   "formula": "Ba",
+   "group": "heavy_metal"
+  },
+  "SE": {
+   "canonical_id": "SE",
+   "pref_label_ru": "Селен",
+   "pref_label_kk": "Селен",
+   "pref_label_en": "Selenium",
+   "surface_forms": [
+    "Селен",
+    "Selenium",
+    "селен",
+    "селена",
+    "Se",
+    "selenium"
+   ],
+   "normal_form": "селен",
+   "formula": "Se",
+   "group": "inorganic"
+  },
+  "SR": {
+   "canonical_id": "SR",
+   "pref_label_ru": "Стронций",
+   "pref_label_kk": "Стронций",
+   "pref_label_en": "Strontium",
+   "surface_forms": [
+    "Стронций",
+    "Strontium",
+    "стронций",
+    "стронция",
+    "Sr",
+    "strontium"
+   ],
+   "normal_form": "стронций",
+   "formula": "Sr",
+   "group": "heavy_metal"
+  },
+  "V": {
+   "canonical_id": "V",
+   "pref_label_ru": "Ванадий",
+   "pref_label_kk": "Ванадий",
+   "pref_label_en": "Vanadium",
+   "surface_forms": [
+    "Ванадий",
+    "Vanadium",
+    "ванадий",
+    "ванадия",
+    "V",
+    "vanadium"
+   ],
+   "normal_form": "ванадий",
+   "formula": "V",
+   "group": "heavy_metal"
+  },
+  "LI": {
+   "canonical_id": "LI",
+   "pref_label_ru": "Литий",
+   "pref_label_kk": "Литий",
+   "pref_label_en": "Lithium",
+   "surface_forms": [
+    "Литий",
+    "Lithium",
+    "литий",
+    "лития",
+    "Li",
+    "lithium"
+   ],
+   "normal_form": "литий",
+   "formula": "Li",
+   "group": "heavy_metal"
+  },
+  "TI": {
+   "canonical_id": "TI",
+   "pref_label_ru": "Титан",
+   "pref_label_kk": "Титан",
+   "pref_label_en": "Titanium",
+   "surface_forms": [
+    "Титан",
+    "Titanium",
+    "титан",
+    "титана",
+    "Ti",
+    "titanium"
+   ],
+   "normal_form": "титан",
+   "formula": "Ti",
+   "group": "heavy_metal"
+  },
+  "SB": {
+   "canonical_id": "SB",
+   "pref_label_ru": "Сурьма",
+   "pref_label_kk": "Сүрме",
+   "pref_label_en": "Antimony",
+   "surface_forms": [
+    "Сурьма",
+    "Сүрме",
+    "Antimony",
+    "сурьма",
+    "сурьмы",
+    "Sb",
+    "antimony",
+    "сүрме"
+   ],
+   "normal_form": "сурьма",
+   "formula": "Sb",
+   "group": "heavy_metal"
+  },
+  "CN": {
+   "canonical_id": "CN",
+   "pref_label_ru": "Цианиды",
+   "pref_label_kk": "Цианидтер",
+   "pref_label_en": "Cyanides",
+   "surface_forms": [
+    "Цианиды",
+    "Цианидтер",
+    "Cyanides",
+    "цианиды",
+    "цианид",
+    "цианид-ион",
+    "CN-",
+    "цианидтер",
+    "cyanide",
+    "cyanides"
+   ],
+   "normal_form": "цианиды",
+   "formula": "CN-",
+   "group": "inorganic"
+  },
+  "SCN": {
+   "canonical_id": "SCN",
+   "pref_label_ru": "Роданиды",
+   "pref_label_kk": "Роданидтер",
+   "pref_label_en": "Rhodanides",
+   "surface_forms": [
+    "Роданиды",
+    "Роданидтер",
+    "Rhodanides",
+    "роданиды",
+    "тиоцианаты",
+    "SCN-",
+    "роданидтер",
+    "rhodanide",
+    "rhodanides",
+    "thiocyanate"
+   ],
+   "normal_form": "роданиды",
+   "formula": "SCN-",
+   "group": "inorganic"
+  },
+  "H2S": {
+   "canonical_id": "H2S",
+   "pref_label_ru": "Сероводород",
+   "pref_label_kk": "Күкіртсутек",
+   "pref_label_en": "Hydrogen sulfide",
+   "surface_forms": [
+    "Сероводород",
+    "Күкіртсутек",
+    "Hydrogen sulfide",
+    "сероводород",
+    "H2S",
+    "hydrogen sulfide",
+    "күкіртсутек"
+   ],
+   "normal_form": "сероводород",
+   "formula": "H2S",
+   "group": "inorganic"
+  },
+  "CA": {
+   "canonical_id": "CA",
+   "pref_label_ru": "Кальций",
+   "pref_label_kk": "Кальций",
+   "pref_label_en": "Calcium",
+   "surface_forms": [
+    "Кальций",
+    "Calcium",
+    "кальций",
+    "кальция",
+    "Ca",
+    "Ca2+",
+    "calcium"
+   ],
+   "normal_form": "кальций",
+   "formula": "Ca2+",
+   "group": "major_ion"
+  },
+  "MG": {
+   "canonical_id": "MG",
+   "pref_label_ru": "Магний",
+   "pref_label_kk": "Магний",
+   "pref_label_en": "Magnesium",
+   "surface_forms": [
+    "Магний",
+    "Magnesium",
+    "магний",
+    "магния",
+    "Mg",
+    "Mg2+",
+    "magnesium"
+   ],
+   "normal_form": "магний",
+   "formula": "Mg2+",
+   "group": "major_ion"
+  },
+  "SI": {
+   "canonical_id": "SI",
+   "pref_label_ru": "Кремний",
+   "pref_label_kk": "Кремний",
+   "pref_label_en": "Silicon",
+   "surface_forms": [
+    "Кремний",
+    "Silicon",
+    "кремний",
+    "кремния",
+    "Si",
+    "silicon"
+   ],
+   "normal_form": "кремний",
+   "formula": "Si",
+   "group": "inorganic"
+  },
+  "NA": {
+   "canonical_id": "NA",
+   "pref_label_ru": "Натрий",
+   "pref_label_kk": "Натрий",
+   "pref_label_en": "Sodium",
+   "surface_forms": [
+    "Натрий",
+    "Sodium",
+    "натрий",
+    "натрия",
+    "Na",
+    "Na+",
+    "sodium"
+   ],
+   "normal_form": "натрий",
+   "formula": "Na+",
+   "group": "major_ion"
+  },
+  "K": {
+   "canonical_id": "K",
+   "pref_label_ru": "Калий",
+   "pref_label_kk": "Калий",
+   "pref_label_en": "Potassium",
+   "surface_forms": [
+    "Калий",
+    "Potassium",
+    "калий",
+    "калия",
+    "K",
+    "K+",
+    "potassium"
+   ],
+   "normal_form": "калий",
+   "formula": "K+",
+   "group": "major_ion"
+  }
+ },
+ "unit_classes": {
+  "UNIT_MGL": {
+   "canonical": "мг/дм3",
+   "factor_to_canonical": 1.0,
+   "surface_forms": [
+    "мг/л",
+    "мг/дм3",
+    "мг/дм³",
+    "mg/l",
+    "mg/L",
+    "mg/dm3",
+    "mg/dm³",
+    "мг/дм куб",
+    "г/м3",
+    "г/м³"
+   ],
+   "comment": "1 мг/л = 1 мг/дм3 = 1 г/м3 (точно, при плотности 1 кг/дм3)"
+  },
+  "UNIT_MCGL": {
+   "canonical": "мкг/дм3",
+   "factor_to_canonical": 0.001,
+   "surface_forms": [
+    "мкг/л",
+    "мкг/дм3",
+    "мкг/дм³",
+    "µg/l",
+    "ug/l",
+    "mcg/l",
+    "мкг/дм куб"
+   ],
+   "comment": "1 мкг/дм3 = 0.001 мг/дм3"
+  },
+  "UNIT_MGEQL": {
+   "canonical": "мг-экв/дм3",
+   "factor_to_canonical": null,
+   "surface_forms": [
+    "мг-экв/л",
+    "мг-экв/дм3",
+    "мг-экв/дм³",
+    "meq/l",
+    "мг-экв",
+    "°Ж"
+   ],
+   "comment": "Пересчёт в мг/дм3 требует молярной массы иона — отдельное правило"
+  },
+  "UNIT_GL": {
+   "canonical": "г/дм3",
+   "factor_to_canonical": 1000.0,
+   "surface_forms": [
+    "г/л",
+    "г/дм3",
+    "г/дм³",
+    "g/l",
+    "g/L",
+    "g/dm3",
+    "g/dm³"
+   ],
+   "comment": "1 г/л = 1 г/дм3 = 1000 мг/дм3"
+  }
+ },
+ "languages": [
+  "ru",
+  "kk",
+  "en"
+ ],
+ "analyte_conversions": {
+  "NH4_to_N": {
+   "from": "NH4",
+   "to": "NH4_N",
+   "factor": 0.7778,
+   "comment": "14/18 — отношение молярных масс азота и аммоний-иона; обратный пересчёт 1,2857",
+   "rule": "если лаборатория даёт аммоний-ион, а норматив задан по азоту, умножить значение на 0,7778 и сравнить с ПДК формы NH4_N"
+  },
+  "NO3_N_to_NO3": {
+   "from": "NO3",
+   "form_from": "N",
+   "to": "NO3",
+   "form_to": "ion",
+   "factor": 4.427,
+   "comment": "14/62 -> 62/14; масса NO3- = масса N x 4,427",
+   "rule": "если нитраты даны по азоту, умножить на 4,427 и сравнить с ПДК иона NO3-",
+   "source": "codebook.md, раздел «Формы азота и фосфора»"
+  },
+  "NO2_N_to_NO2": {
+   "from": "NO2",
+   "form_from": "N",
+   "to": "NO2",
+   "form_to": "ion",
+   "factor": 3.286,
+   "comment": "14/46 -> 46/14; масса NO2- = масса N x 3,286",
+   "rule": "если нитриты даны по азоту, умножить на 3,286 и сравнить с ПДК иона NO2-",
+   "source": "codebook.md, раздел «Формы азота и фосфора»"
+  },
+  "P_to_PO4": {
+   "from": "PO4",
+   "form_from": "P",
+   "to": "PO4",
+   "form_to": "ion",
+   "factor": 3.066,
+   "comment": "31/95 -> 95/31; масса PO4(3-) = масса P x 3,066",
+   "rule": "если фосфаты даны по фосфору, умножить на 3,066 и сравнить с ПДК иона PO4",
+   "source": "codebook.md, раздел «Формы азота и фосфора»"
+  },
+  "P2O5_to_PO4": {
+   "from": "PO4",
+   "form_from": "P2O5",
+   "to": "PO4",
+   "form_to": "ion",
+   "factor": 1.338,
+   "comment": "142/95*2 -> пересчёт оксида фосфора (V) в фосфат-ион PO4(3-)",
+   "rule": "умножить на 1,338 и сравнить с ПДК иона PO4",
+   "source": "химическая стехиометрия"
+  },
+  "P2O5_to_P": {
+   "from": "PO4",
+   "form_from": "P2O5",
+   "to": "PO4",
+   "form_to": "P",
+   "factor": 0.4364,
+   "comment": "62/142 -> пересчёт оксида фосфора (V) в элементарный фосфор",
+   "rule": "умножить на 0,4364 для приведения к P",
+   "source": "химическая стехиометрия"
+  },
+  "NH4_N_to_NH4": {
+   "from": "NH4",
+   "form_from": "N",
+   "to": "NH4",
+   "form_to": "ion",
+   "factor": 1.2857,
+   "comment": "18/14 -> обратный пересчёт азота аммонийного в аммоний-ион",
+   "rule": "умножить на 1,2857 и сравнить с ПДК иона NH4+",
+   "source": "химическая стехиометрия"
+  },
+  "SO4_S_to_SO4": {
+   "from": "SO4",
+   "form_from": "S",
+   "to": "SO4",
+   "form_to": "ion",
+   "factor": 2.996,
+   "comment": "96/32.06 -> пересчёт серы сульфатной в сульфат-ион SO4(2-)",
+   "rule": "умножить на 2,996 и сравнить с ПДК иона SO4",
+   "source": "химическая стехиометрия"
+  }
+ }
+}
