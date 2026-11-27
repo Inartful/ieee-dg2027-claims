@@ -1,6 +1,6 @@
 # LLM Judges Versus Neuro-Symbolic Verification of Numeric Claims Against Scientific Tables: Scale, Calibration, and Small-Parser Fine-Tuning
 
-**I. I. Korlyakov**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | ilia.korlyakov@gmail.com, ORCID 0009-0008-2099-1661  
+**I. D. Korlyakov**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | ilia.korlyakov@gmail.com, ORCID 0009-0008-2099-1661  
 **A. A. Sharipbay**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | -  
 
 ---

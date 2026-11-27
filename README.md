@@ -2,7 +2,7 @@
 
 Reproducibility package for the paper *"LLM Judges Versus Neuro-Symbolic Verification of Numeric
 Claims Against Scientific Tables: Scale, Calibration, and Small-Parser Fine-Tuning"*
-(I. I. Korlyakov, A. A. Sharipbay; L. N. Gumilyov Eurasian National University), submitted to
+(I. D. Korlyakov, A. A. Sharipbay; L. N. Gumilyov Eurasian National University), submitted to
 IEEE DG 2027. The manuscript is in [`paper/`](paper/).
 
 This repository is an export of the authors' thesis repository: it contains the benchmark
@@ -22,6 +22,10 @@ document-level bootstrap intervals (2,000 resamples, seed 20261112), exact McNem
 risk–coverage (E-AURC), ECE and AUROC, compares every value with the number printed in the
 paper, and writes [`results/tables.md`](results/tables.md) and `results/metrics.json`.
 It exits with code 1 if any value differs.
+
+`python src/make_xlsx.py` (needs `openpyxl`) then writes `results/Research_Experiments.xlsx`: the verdict of every
+system on every TEST item and a comparison table in which every count and rate is an Excel formula (COUNTIFS) over
+those verdicts, plus exact McNemar tests as formulas (SUMPRODUCT + BINOMDIST).
 
 | Paper | Recomputed from | Code |
 |---|---|---|
