@@ -1,0 +1,72 @@
+canonical_id;name_ru;name_en;formula;unit_id;group;conversion_to_mg_l;notes
+HARDNESS;Жёсткость общая;Total hardness;-;MGEQ_L;integral;none;мг-экв/дм3
+CA;Кальций;Calcium;Ca2+;MGL;major_ion;x1;
+MG;Магний;Magnesium;Mg2+;MGL;major_ion;x1;
+NA_K;Натрий+калий;Sodium+potassium;Na+ + K+;MGL;major_ion;x1;
+HCO3;Гидрокарбонаты;Bicarbonates;HCO3-;MGL;major_ion;x1;
+CO3;Карбонаты;Carbonates;CO3(2-);MGL;major_ion;x1;
+SO4;Сульфаты;Sulfates;SO4(2-);MGL;major_ion;x1;
+CL;Хлориды;Chlorides;Cl-;MGL;major_ion;x1;
+MINERALIZATION;Минерализация;Mineralization;-;G_L;integral;x1000;в таблице M, г/дм3
+NO2;Нитриты (по NO2);Nitrites;NO2-;MGL;nutrient;x1;форма N, если указано
+NO3;Нитраты (по NO3);Nitrates;NO3-;MGL;nutrient;x1;форма N, если указано
+NH4;Аммоний-ион;Ammonium;NH4+;MGL;nutrient;x1;
+NP_SUM;Сумма минеральных форм азота (автор);Mineral nitrogen sum (author);-;MGL;nutrient;x1;"derived; в таблице ΣN, сумма NO2+NO3+NH4 (проверено арифметически)"
+P_TOTAL;Фосфор общий;Total phosphorus;P;MGL;nutrient;x1;по P
+N_TOTAL;Азот общий;Total nitrogen;N;MGL;nutrient;x1;
+N_SUM;Сумма азота;Total nitrogen sum;N;MGL;nutrient;x1;derived
+IONS_SUM;Сумма ионов;Sum of ions;-;MGL;integral;x1;derived
+FE_TOTAL;Железо общее;Total iron;Fe;MGL;metal;x1;
+FE2;Железо двухвалентное;Iron(II);Fe2+;MGL;metal;x1;
+FE3;Железо трехвалентное;Iron(III);Fe3+;MGL;metal;x1;
+SI;Кремний;Silicon;Si;MGL;major_ion;x1;
+O2;Растворённый кислород;Dissolved oxygen;O2;MGL;integral;x1;
+O2_PCT;Насыщение кислородом;Oxygen saturation;O2;PERCENT;integral;none;derived
+BOD5;БПК5;BOD5;BOD5;MG_O2_L;integral;x1;
+COD;ХПК;COD;COD;MG_O2_L;integral;x1;
+PH;Водородный показатель;pH;pH;PH;integral;none;
+TEMP;Температура;Temperature;-;CELSIUS;physical;none;
+COLOR;Цветность;Color;-;DEGREE;physical;none;
+TRANSPARENCY;Прозрачность;Transparency;-;CM;physical;none;
+SMELL;Запах;Odor;-;POINT;physical;none;
+SUSPENDED;Взвешенные вещества;Suspended solids;-;MGL;integral;x1;
+CO2;Двуокись углерода;Carbon dioxide;CO2;MGL;integral;x1;
+F;Фториды;Fluorides;F-;MGL;inorganic;x1;
+OIL;Нефтепродукты;Petroleum products;-;MGL;organic;x1;
+PHENOLS;Фенолы;Phenols;C6H5OH;MGL;organic;x1;
+CU;Медь;Copper;Cu2+;MCGL;metal;x0.001;в таблицах Казгидро мкг/л
+ZN;Цинк;Zinc;Zn2+;MCGL;metal;x0.001;в таблицах Казгидро мкг/л
+PB;Свинец;Lead;Pb2+;MGL;metal;x1;
+CD;Кадмий;Cadmium;Cd2+;MGL;metal;x1;
+MN;Марганец;Manganese;Mn;MGL;metal;x1;
+NI;Никель;Nickel;Ni2+;MGL;metal;x1;
+CR_TOTAL;Хром общий;Total chromium;Cr;MCGL;metal;x0.001;"derived; сумма Cr(VI)+Cr(III)"
+CR6;Хром (VI);Chromium(VI);Cr(VI);MCGL;metal;x0.001;
+CR3;Хром (III);Chromium(III);Cr(III);MCGL;metal;x0.001;
+HG;Ртуть;Mercury;Hg;MCGL;metal;x0.001;
+AS;Мышьяк;Arsenic;As;MGL;metal;x1;
+BE;Бериллий;Beryllium;Be;MGL;metal;x1;
+MO;Молибден;Molybdenum;Mo;MGL;metal;x1;
+CO;Кобальт;Cobalt;Co;MGL;metal;x1;
+AL;Алюминий;Aluminium;Al3+;MGL;metal;x1;
+SPAV;СПАВ;Surfactants;-;MGL;organic;x1;
+CYANIDE;Цианиды;Cyanides;CN-;MGL;inorganic;x1;
+RHODANIDE;Роданиды;Rhodanides;SCN-;MGL;inorganic;x1;
+H2S;Сероводород;Hydrogen sulfide;H2S;MGL;inorganic;x1;
+KIZV;КИЗВ;Complex pollution index;-;DIMENSIONLESS;index;none;derived
+IZV;ИЗВ;Water pollution index;-;DIMENSIONLESS;index;none;derived
+PO4;Фосфаты;Phosphates;PO4(3-);MGL;nutrient;x1;
+R_BOD5;Соотношение R/БПК5;Oxygen to BOD5 ratio;R/BOD5;DIMENSIONLESS;index;none;derived: отношение растворённого кислорода к БПК5, безразмерное
+NA;Натрий;Sodium;Na+;MGL;major_ion;x1;катион натрия Na+
+K;Калий;Potassium;K+;MGL;major_ion;x1;катион калия K+
+SR;Стронций;Strontium;Sr2+;MGL;metal;x1;стронций общий
+BA;Барий;Barium;Ba2+;MGL;metal;x1;барий общий
+LA;Лантан;Lanthanum;La3+;MCGL;metal;x0.001;редкоземельный элемент лантан La
+U;Уран;Uranium;U;MCGL;metal;x0.001;уран общий U
+B;Бор;Boron;B;MGL;inorganic;x1;бор общий B
+LI;Литий;Lithium;Li+;MGL;metal;x1;литий общий Li+
+SB;Сурьма;Antimony;Sb;MGL;metal;x1;сурьма общая Sb
+BI;Висмут;Bismuth;Bi;MGL;metal;x1;висмут общий Bi
+SE;Селен;Selenium;Se;MGL;inorganic;x1;селен общий Se
+I;Иодиды;Iodides;I-;MGL;inorganic;x1;иодид-ион I-
+BR;Бромиды;Bromides;Br-;MGL;inorganic;x1;бромид-ион Br-

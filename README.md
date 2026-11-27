@@ -44,7 +44,7 @@ those verdicts, plus exact McNemar tests as formulas (SUMPRODUCT + BINOMDIST).
 | `predictions/` | verdicts of every system: `frozen/` (original pre-registered runs), `scaling/` (7 models as judge `s2` and as parser `s3`, plus 8-bit vs 4-bit control), `finetune/` (Qwen3-0.6B/1.7B zero-shot and LoRA, ablations) |
 | `confidence/` | verdict-token probabilities of each judge on DEV and TEST; DEV thresholds |
 | `parses/` | raw parser outputs (claim tuples) of every verifier run on TEST |
-| `configs/` | frozen prompts with SHA-256 hashes, pre-registrations (original and extension), model list with GGUF hashes, LoRA configuration and training data, leak check, knowledge-base tables used by the linker |
+| `configs/` | frozen prompts with SHA-256 hashes, pre-registrations (original and extension), model list with GGUF hashes, LoRA configuration and training data, leak check; `configs/kb/`: knowledge-base tables read by the linker (analytes with unit conversion factors, water bodies with aliases, multilingual equivalence classes) and the regulatory norm table used for norm distractors |
 | `pipeline/` | original pipeline scripts as run in the thesis repository (generation, inference via llama.cpp, verification, fine-tuning, scoring) |
 | `pipeline_outputs/` | reports produced by the pipeline, for cross-checking |
 | `figures/` | figure sources (PNG + SVG) |

@@ -1,0 +1,56 @@
+water_body_id;name_ru;name_en;type;region;synonyms;notes
+WB_TENGIZ_KORGALZHYN;Тениз-Коргалжынская система;Tengiz-Korgalzhyn lake system;lake_system;Akmola/Karaganda;"Тениз-Коргалжын; Tengiz-Korgalzhyn";basin=Нура-Сарысуский
+WB_SULTANKELDY;оз. Султанкельды;Lake Sultankeldy;lake;Akmola;Султан-кельды;basin=Нура-Сарысуский
+WB_TABAN;оз. Табан;Lake Taban;lake;Akmola;;basin=Нура-Сарысуский
+WB_KOKAY;оз. Кокай;Lake Kokay;lake;Akmola;;basin=Нура-Сарысуский
+WB_BOZARAL;оз. Бозарал;Lake Bozeral;lake;Akmola;Базарал;basin=Нура-Сарысуский
+WB_ESEY;оз. Есей;Lake Esey;lake;Akmola;;basin=Нура-Сарысуский
+WB_TABANKAZY;оз. Табанказы;Lake Tabankazy;lake;Akmola;;basin=Нура-Сарысуский
+WB_B_TENIZ;оз. Большой Тениз;Lake Big Tengiz;lake;Akmola/Karaganda;"Б. Тениз; Большой Тенгиз";basin=Нура-Сарысуский
+WB_KULANOTPES;р. Куланотпес;Kulanotpes River;river;Akmola;"Кулан-отпес; Куланотпес";basin=Нура-Сарысуский
+WB_NURA;р. Нура;Nura River;river;Akmola/Karaganda;Нура;basin=Нура-Сарысуский
+WB_SAMARKAND_RES;Самаркандское вдхр.;Samarkand Reservoir;reservoir;Karaganda;;basin=Нура-Сарысуский
+WB_YNTYMAK_RES;Ынтымакское вдхр.;Yntymak Reservoir;reservoir;Karaganda;Ынтымак;basin=Нура-Сарысуский
+WB_WASTEWATER_CHANNEL;каналы сточных вод;Wastewater channels;channel;Karaganda;"канал объединенного сброса; КОС";"basin=Нура-Сарысуский; object_type=wastewater"
+WB_ESIL;р. Есиль (Ишим);Esil (Ishim) River;river;Akmola/Astana;"Есиль; Ишим; Esil; Ishim";basin=Есильский
+WB_ASTANA_RES;Вячеславское (Астанинское) вдхр.;Vyacheslavskoye Reservoir;reservoir;Akmola;"Астанинское водохранилище; Вячеславское";basin=Есильский
+WB_KOPA;оз. Копа;Lake Kopa;lake;Akmola;"Копа; Қопа";basin=Есильский
+WB_BURABAY;оз. Бурабай;Lake Burabay;lake;Akmola;"Боровое; Burabay";basin=Есильский
+WB_ULKEN_SHABAKTY;оз. Улькен Шабакты;Lake Ulken Shabakty;lake;Akmola;"Большое Чебачье; Үлкен Шабақты";basin=Есильский
+WB_KISHI_SHABAKTY;оз. Киши Шабакты;Lake Kishi Shabakty;lake;Akmola;"Малое Чебачье; Кіші Шабақты";basin=Есильский
+WB_SHCHUCHYE;оз. Щучье;Lake Shchuchye;lake;Akmola;Щучье;basin=Есильский
+WB_AKBAS;оз. Акбас;Lake Akbas;lake;Akmola;Ақбас;basin=Есильский
+WB_ZERENDA;оз. Зеренды;Lake Zerenda;lake;Akmola;Зеренда;basin=Есильский
+WB_UNKNOWN;не указан;unknown;unknown;unknown;;
+WB_KARASYE;оз. Карасье;Lake Karasye;lake;Akmola;Карасье;basin=Есильский
+WB_KENDERLIK;р. Кендерлик;Kenderlik River;river;East Kazakhstan;"Кендерлик; Kenderlik";"basin=Ертисский; tributary of Zaisan / Irtysh"
+WB_ZHARLY;р. Жарлы;Zharly River;river;East Kazakhstan;"Жарлы; Zharly";"basin=Ертисский; Irtysh basin"
+WB_KALDZHIR;р. Кальджир;Kaldzhir River;river;East Kazakhstan;"Кальджир; Калжыр; Kaldzhir";"basin=Ертисский; right tributary of Irtysh"
+WB_KURCHUM;р. Курчум;Kurchum River;river;East Kazakhstan;"Курчум; Күршім; Kurchum";"basin=Ертисский; right tributary of Irtysh"
+WB_BLACK_IRTYSH;р. Черный Иртыш;Black Irtysh River;river;East Kazakhstan;"Черный Иртыш; Қара Ертіс; Black Irtysh";"basin=Ертисский; upper Irtysh"
+WB_IRTYSH;р. Иртыш (Ертис);Irtysh River;river;East Kazakhstan/Pavlodar;"Иртыш; Ертіс; Irtysh";"basin=Ертисский; main stem of Irtysh"
+WB_OLD_IRTYSH;р. Старый Иртыш;Old Irtysh River;river;Pavlodar;"Старый Иртыш; Ескі Ертіс; Old Irtysh";"basin=Ертисский; channel/oxbow of Irtysh"
+WB_ORLOVSKOYE;оз. Орловское;Lake Orlovskoye;lake;Pavlodar;"Орловское; Орловское көлі; Lake Orlovskoye";"basin=Ертисский; Irtysh floodplain lake"
+WB_KURKOL;оз. Курколь;Lake Kurkol;lake;Pavlodar;"Курколь; Құркөл; Lake Kurkol";"basin=Ертисский; Irtysh floodplain lake"
+WB_BYLKYLDAK;отстойник Былкылдак;Bylkyldak Reservoir / Evaporation Pond;reservoir;Pavlodar;"Былкылдак; Былқылдақ; Bylkyldak";"basin=Ертисский; industrial wastewater evaporation pond; object_type=wastewater"
+WB_SHAGAN;р. Шаган (Чаган);Shagan River;river;Abai/East Kazakhstan;"Шаган; Чаган; Shagan; Chagan";"basin=Ертисский; left tributary of Irtysh"
+WB_BRAZHINSKY;руч. Бражинский;Brazhinsky Stream;river;East Kazakhstan;"Бражинский; Brazhinsky Stream";"basin=Ертисский; Ulba river basin (Ust-Kamenogorsk)"
+WB_ALAKOL;оз. Алаколь;Lake Alakol;lake;Zhetysu/Abai;"Алаколь; Алакөл; Lake Alakol";"basin=Балхаш-Алакольский; Balkhash-Alakol basin"
+WB_ZHALANASHKOL;оз. Жаланашколь;Lake Zhalanashkol;lake;Zhetysu/Abai;"Жаланашколь; Жалаңашкөл; Lake Zhalanashkol";"basin=Балхаш-Алакольский; Balkhash-Alakol basin"
+WB_KASKABULAK;р. Каскабулак;Kaskabulak River;river;Zhetysu;"Каскабулак; Қасқабұлақ; Kaskabulak";"basin=Балхаш-Алакольский; tributary of Kora / Karatal"
+WB_KORA;р. Кора;Kora River;river;Zhetysu;"Кора; Қора; Kora";"basin=Балхаш-Алакольский; tributary of Karatal"
+WB_SHYZHY;р. Шыжы;Shyzhy River;river;Zhetysu;"Шыжы; Чиже; Shyzhy; Chizhe";"basin=Балхаш-Алакольский; tributary of Karatal"
+WB_KARATAL;р. Каратал;Karatal River;river;Zhetysu;"Каратал; Қаратал; Karatal";"basin=Балхаш-Алакольский; Balkhash-Alakol basin"
+WB_SHU;р. Шу (Чу);Shu (Chu) River;river;Zhambyl;"Шу; Чу; Shu; Chu";"basin=Шу-Таласский; Shu-Talas basin"
+WB_TASOTKEL_RES;Тасоткельское вдхр.;Tasotkel Reservoir;reservoir;Zhambyl;"Тасоткель; Тасөткел; Tasotkel";"basin=Шу-Таласский; on Shu River"
+WB_AKSU;р. Аксу;Aksu River (Shu basin);river;Zhambyl;"Аксу; Ақсу; Aksu";"basin=Шу-Таласский; tributary of Shu / Tasotkel"
+WB_TOKTAS;р. Токтас;Toktas River;river;Zhambyl;"Токтас; Тоқтас; Токташ; Toktas";"basin=Шу-Таласский; tributary of Shu / Tasotkel"
+WB_KARABALTA;р. Карабалта;Karabalta River;river;Zhambyl;"Карабалта; Қарабалта; Karabalta";"basin=Шу-Таласский; tributary of Shu / Tasotkel"
+WB_SARYKAU;р. Сарыкау;Sarykau River;river;Zhambyl;"Сарыкау; Сарықау; Sarykau";"basin=Шу-Таласский; tributary of Shu / Tasotkel"
+WB_INDER;оз. Индер;Lake Inder;lake;Atyrau;"Индер; Lake Inder";"basin=Жайык-Каспийский; Caspian salt lake"
+WB_KARABATAN;оз. Карабатан;Lake Karabatan;lake;Atyrau;"Карабатан; Қарабатан; Lake Karabatan";"basin=Жайык-Каспийский; Caspian salt lake"
+WB_ATYRAU_AIRPORT_LAKE;оз. у аэропорта Атырау;Salt lake near Atyrau Airport;lake;Atyrau;"оз. у аэропорта Атырау; Kh. Dospanova airport lake";"basin=Жайык-Каспийский; Caspian salt lake near Atyrau Airport"
+WB_ZHETYSAI_CANAL;канал Жетысай;Zhetysai Irrigation Canal;channel;Turkestan;"Жетысай; Жетісай; Zhetysai canal";"basin=Арало-Сырдарьинский; irrigation canal in Syrdarya basin"
+WB_BAIZAK_CANAL;канал Байзак;Baizak Irrigation Canal;channel;Zhambyl;"Байзак; Байзақ; Baizak canal";"basin=Арало-Сырдарьинский; irrigation canal in Syrdarya/Talas basin"
+WB_BAIMURAT_BATYR_CANAL;канал Баймурат Батыр;Baimurat Batyr Irrigation Canal;channel;Kyzylorda;"Баймурат Батыр; Баймұрат Батыр; Baimurat Batyr canal";"basin=Арало-Сырдарьинский; irrigation canal in Syrdarya basin"
+WB_TOBOL;р. Тобол (Тобыл);Tobol River;river;Kostanay;"Тобол; Тобыл; Tobol";"basin=Тобол-Тургайский; Tobol-Turgai basin"
