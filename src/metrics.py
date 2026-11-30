@@ -105,6 +105,26 @@ class Bench:
         return cluster_ci(self.per_doc(items, num, den), self.samples)
 
 
+def paired_diff(bench, pa, pb, items, flag):
+    """Difference of two systems' rates on identical items, (rate_a - rate_b), with a document
+    bootstrap 95 percent interval (same resamples as cluster_ci). flag(pred, item) -> 0/1."""
+    acc = [[0, 0, 0] for _ in bench.docs]
+    for i in items:
+        k = bench.didx[bench.docof[i]]
+        acc[k][0] += flag(pa, i)
+        acc[k][1] += flag(pb, i)
+        acc[k][2] += 1
+    n = sum(c for *_, c in acc)
+    est = (sum(a for a, _, _ in acc) - sum(b for _, b, _ in acc)) / n
+    vals = []
+    for idx in bench.samples:
+        c = sum(acc[i][2] for i in idx)
+        if c:
+            vals.append((sum(acc[i][0] for i in idx) - sum(acc[i][1] for i in idx)) / c)
+    vals.sort()
+    return est, vals[int(0.025 * (len(vals) - 1))], vals[int(math.ceil(0.975 * (len(vals) - 1)))]
+
+
 # ------------------------------------------------------------------ system metrics
 def system_metrics(bench, p):
     """Headline metrics of one system on the bench split (as in claims_bench.score)."""

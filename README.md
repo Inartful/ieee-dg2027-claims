@@ -8,7 +8,7 @@ IEEE DG 2027. The manuscript is in [`paper/`](paper/).
 This repository is an export of the authors' thesis repository: it contains the benchmark
 data, all system predictions, parser outputs, prompts, configurations and the original
 pipeline code, plus a small standard-library package that recomputes every number in the
-paper's tables. Paper identifiers are pseudonymised (`D01`–`D12` for the 12 benchmark papers).
+paper's tables. Paper identifiers are pseudonymised (`D01`–`D12` for the 12 benchmark papers, `R01`–`R09` for the nine papers of the real-sentence set).
 
 ## Reproduce the tables (no GPU, about one minute)
 
@@ -32,7 +32,9 @@ those verdicts, plus exact McNemar tests as formulas (SUMPRODUCT + BINOMDIST).
 | Table I (scale, 7 models × judge/verifier, rule baselines) | `predictions/scaling/`, `predictions/frozen/` | `src/metrics.py: system_metrics` |
 | Table II (selective prediction at matched coverage) | `confidence/confidence_*.csv`, `predictions/frozen/pred_hybrid.csv` | `src/metrics.py: selective` |
 | Table III (parsers inside the verifier, LoRA) | `predictions/finetune/`, `predictions/frozen/` | `src/metrics.py: system_metrics` |
-| p-values quoted in Sections IV-A–IV-C | same | `src/metrics.py: paired, mcnemar_exact` |
+| Δ column of Table III (paired recall difference to the 8B parser, document bootstrap CI) | `predictions/finetune/`, `predictions/frozen/` | `src/metrics.py: paired_diff` |
+| Table IV (real sentences, author labels) | `data/real_sentences.csv`, `predictions/real/` | `src/reproduce.py` |
+| p-values quoted in Sections V-A–V-C | same | `src/metrics.py: paired, mcnemar_exact` |
 | "Correct parses" column of Table III | `pipeline_outputs/parse_accuracy.csv` (not recomputed: needs the knowledge-base lexicons) | `pipeline/claims_bench_finetune.py` |
 | Fig. 1 (architecture) | — | `pipeline/plot_arch_vA.py` (matplotlib) |
 
@@ -41,7 +43,7 @@ those verdicts, plus exact McNemar tests as formulas (SUMPRODUCT + BINOMDIST).
 | Folder | What |
 |---|---|
 | `data/` | `labels.csv` (item, split, class C/X/D, corruption type), `slots.csv` (target cell, paper, analyte, site, period), `sentences.csv` (544 Russian claim sentences), `gold_cells.csv` (human-verified table cells of the 12 papers) |
-| `predictions/` | verdicts of every system: `frozen/` (original pre-registered runs), `scaling/` (7 models as judge `s2` and as parser `s3`, plus 8-bit vs 4-bit control), `finetune/` (Qwen3-0.6B/1.7B zero-shot and LoRA, ablations) |
+| `predictions/` | verdicts of every system: `frozen/` (original pre-registered runs), `scaling/` (7 models as judge `s2` and as parser `s3`, plus 8-bit vs 4-bit control), `finetune/` (Qwen3-0.6B/1.7B zero-shot and LoRA, ablations), `real/` (real-sentence set, one run under `configs/PREREGISTRATION_v4.md`) |
 | `confidence/` | verdict-token probabilities of each judge on DEV and TEST; DEV thresholds |
 | `parses/` | raw parser outputs (claim tuples) of every verifier run on TEST |
 | `configs/` | frozen prompts with SHA-256 hashes, pre-registrations (original and extension), model list with GGUF hashes, LoRA configuration and training data, leak check; `configs/kb/`: knowledge-base tables read by the linker (analytes with unit conversion factors, water bodies with aliases, multilingual equivalence classes) and the regulatory norm table used for norm distractors |
@@ -61,6 +63,15 @@ any system was run (`configs/PREREGISTRATION.md`); the extension with more model
 confidence and fine-tuning was registered before any new TEST prediction
 (`configs/PREREGISTRATION_v3.md`).
 
+## Real sentences
+
+`data/real_sentences.csv` lists 201 sentences quoted from nine further published papers (five Russian, two Kazakh,
+two English) with the first author's labels (`consistent`, `contradicts`, `abstain`, or `unsure`, excluded). Every
+system ran once on them before the labels were checked; the author checked tables and labels against page images
+without seeing system outputs, and the labels were hashed before scoring. The sentence texts are not published here,
+because quoting them would identify the papers whose text contradicts their own tables; they are available from the
+authors for research use.
+
 ## Re-running the models (GPU)
 
 The pipeline scripts in `pipeline/` expect the thesis-repository layout and are provided for
@@ -74,7 +85,7 @@ Exact re-generation of LLM outputs can differ across llama.cpp builds and GPUs; 
 
 ## Limitations
 
-Sentences are LLM-written; all systems receive gold tables (no PDF extraction); TEST has
+The main benchmark sentences are LLM-written (the real-sentence set has only 27 contradictions); all systems receive gold tables (no PDF extraction); TEST has
 eight papers, so intervals are wide; all papers come from one domain. See Section V of the paper.
 
 ## AI use

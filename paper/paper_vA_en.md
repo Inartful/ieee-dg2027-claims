@@ -7,60 +7,60 @@
 
 ## Abstract
 
-Numeric statements in scientific papers sometimes contradict the paper's own tables, and large language models (LLMs) are increasingly proposed as judges for such checks. We compare a direct LLM judge with a neuro-symbolic verifier in which an LLM only parses the claim and deterministic rules check units, scope and values with cell-level provenance. On a paired benchmark of 410 test claims, evaluated under a protocol frozen before testing, from eight papers with human-verified tables, we evaluate seven open-weight models from 1.7B to 14B parameters in both roles. Direct judges are unstable across size, family and quantization: recall on corrupted claims ranges from 0.0 to 70.0 percent, and the strongest judge flags 15.6 percent of correct claims. Used as parsers, the same models keep the verifier within 68.8 to 73.8 percent recall and 2.5 to 3.1 percent false alarms. Confidence gating does not close the gap: judges are miscalibrated (expected calibration error 0.20 to 0.49) and least confident on true contradictions, so at the verifier's coverage their recall falls to between 0.0 and 56.9 percent. Leak-free LoRA fine-tuning lets a 0.6B parser match the Qwen3-VL-8B parser (70.0 versus 71.2 percent recall, p = 0.85) while cutting false alarms on out-of-scope numbers from 13.3 to 1.1 percent. A post-hoc diagnostic locates the remaining errors in the symbolic linker rather than in the parser.
+Numeric statements in scientific papers sometimes contradict the paper's own tables. We compare two ways of checking them with open-weight language models: a direct LLM judge, and a neuro-symbolic verifier in which the model only parses the claim while deterministic rules check units, scope and values and return the matched table cell. On a paired benchmark of 410 test claims from eight papers with human-verified tables, under a protocol frozen before testing, seven models from 1.7B to 14B parameters are run in both roles. As judges the models are unstable: recall on corrupted claims ranges from 0 to 70 percent, and the most sensitive judge flags 15.6 percent of correct claims. As parsers the same models keep the verifier at 69 to 74 percent recall with about 3 percent false alarms. Gating judges by confidence does not close the gap, because judges are least confident on true contradictions. A LoRA-tuned 0.6B parser is non-inferior to an 8B parser: the 95 percent interval of the paired recall difference excludes a deficit larger than 7.4 points, and false alarms on out-of-scope numbers fall from 13.3 to 1.1 percent. On 163 real sentences from nine unseen papers, labelled by the author blind to system outputs, all systems are far weaker, but the ranking holds: the 8B and 14B judges miss all 27 real contradictions, while the fine-tuned 0.6B verifier finds 8.
 
 **Index Terms** — claim verification, LLM-as-a-judge, neuro-symbolic AI, selective prediction, calibration, LoRA, scientific tables.
 
 ## I. Introduction
 
-Peer review rarely recomputes the numbers in a paper. When the text and the tables of the same paper disagree, readers who reuse the values cannot tell which one is right. In a corpus of Kazakhstan hydrochemistry papers we found such cases, each confirmed by the author on the page images: a chemical oxygen demand of 82.3 mg/dm³ stated for one year while the paper's own table gives 54.842; a nitrite value of 1.02 attributed to one river while the table places it under another; a mean mineralisation of 541.5 in the text against 557.5 in the table.
+Peer review rarely recomputes the numbers in a paper. When the text and the tables of the same paper disagree, readers who reuse the values cannot tell which one is right. In Kazakhstan hydrochemistry papers we found such cases, each confirmed on the page images: a chemical oxygen demand of 82.3 mg/dm³ in the text against 54.842 in the paper's own table; a nitrite value attributed to the wrong river; a mean mineralisation of 541.5 against 557.5.
 
-LLM-as-a-judge is the obvious tool for automating this check, but judges show position and verbosity biases [1], and on scientific tables an LLM can reach the right verdict while pointing at the wrong cells [2]. For a reviewer the cost of a false alarm is high: every flag must be checked by hand. An alternative is to let the model only translate language into structure and leave the decision to a deterministic program, as in program-guided fact checking [3]. Prior work leaves open whether the gap closes with model size, whether selective prediction [4] can stand in for symbolic checks, and whether a small fine-tuned parser [5] suffices.
-
-We state them as three research questions:
-- **RQ1 (scale).** Does the gap in detection and false alarms between a direct judge and a neuro-symbolic verifier close as the model grows from 1.7B to 14B parameters, across model families and quantization levels?
+LLM-as-a-judge is the obvious tool for automating this check, but judges show position and verbosity biases [1], and on scientific tables an LLM can reach the right verdict while pointing at the wrong cells [2]. For a reviewer a false alarm is expensive, since every flag is checked by hand. An alternative is to let the model only translate language into structure and leave the decision to a deterministic program, as in program-guided fact checking [3]. It is not known whether the gap between the two designs closes with model size, whether selective prediction [4] can replace symbolic checks, or whether a small fine-tuned parser [5] is enough. We ask:
+- **RQ1 (scale).** Does the gap in detection and false alarms between a direct judge and a neuro-symbolic verifier close as the model grows, within one family and across families and quantization levels?
 - **RQ2 (selective prediction).** On in-scope claims, can a judge that abstains on low confidence match, at equal coverage, a verifier whose abstentions come from symbolic checks?
-- **RQ3 (fine-tuning).** Can a LoRA-tuned parser of at most 1.7B parameters match a prompted 8B parser inside the verifier?
+- **RQ3 (fine-tuning).** Can a LoRA-tuned parser of at most 1.7B parameters replace a prompted 8B parser inside the verifier?
 
-Our hypothesis is that separating language understanding (the parser) from the decision (deterministic unit, scope and value checks) makes false alarms stable across model size, whereas a judge's false alarms depend on its size and calibration. The input of every system is a sentence with one numeric claim and the tables of its paper; the output is a verdict with, for the verifier, the matched table cell. We assume that the tables are correctly extracted and that each sentence carries one target claim.
-
-We answer these questions on identical items under an evaluation protocol frozen before testing. Our contributions are:
-1. A paired comparison of direct judges and a neuro-symbolic verifier across seven open-weight models (1.7B–14B, four model lines, two quantization levels).
-2. A selective-prediction analysis: risk–coverage curves, calibration and a matched-coverage comparison between confidence-gated judges and symbolic abstention.
-3. A leak-free LoRA study showing that a 0.6B parser matches an 8B parser inside the verifier and suppresses false alarms on out-of-scope numbers, with data-size and distractor ablations.
+Our contributions are:
+1. A paired comparison over seven open-weight models: changing the parser moves the verifier's recall by at most 5 points, changing the judge moves the judge's recall by 70 points.
+2. A matched-coverage analysis: at the verifier's coverage the best confidence-gated judge detects 56.9 percent of corrupted claims against 71.2 percent for the verifier ($p = 1.4\cdot10^{-4}$).
+3. A leak-free LoRA study: a 0.6B parser is non-inferior to an 8B parser (paired recall difference −1.2 points, 95 percent CI −7.4 to +3.9) and cuts false alarms on out-of-scope numbers from 13.3 to 1.1 percent.
+4. A check on 163 real sentences from nine unseen papers with 27 real text–table contradictions: recall falls to at most 29.6 percent for every system, and the judges' falls to 0 to 11.1 percent.
 
 ## II. Related Work
 
-**Claim verification against tables.** SciTab moved table fact verification to scientific tables; in its error audit roughly half of program-execution errors were grounding errors [6]. SciTabAlign found correct verdicts with evidence cells that do not match the human rationale for up to 88 percent of claims [2]. SciClaimEval builds refuted claims by modifying evidence figures and tables [7], and on PRISMM-Bench 21 multimodal models reached 27.8 to 53.9 percent average accuracy on reviewer-flagged inconsistencies [8]. statcheck showed that deterministic recomputation can audit a literature at scale, finding inconsistencies in 49.6 percent of psychology articles with significance tests [9], but it reads test statistics in running text, not tables with physical units. These works score verdicts; none compares, on identical items, an LLM judge with a verifier that abstains on out-of-scope numbers such as norms and citations.
+**Claim verification against tables.** SciTab moved table fact verification to scientific tables; about half of its program-execution errors were grounding errors [6]. SciTabAlign found correct verdicts with evidence cells that do not match the human rationale for up to 88 percent of claims [2]. SciClaimEval builds refuted claims by modifying evidence tables and figures [7]; on PRISMM-Bench 21 multimodal models reached 27.8 to 53.9 percent accuracy on reviewer-flagged inconsistencies [8]. statcheck showed that deterministic recomputation can audit a literature at scale [9], but it reads test statistics in text, not tables with physical units. None of these works compares, on identical items, an LLM judge with a verifier that abstains on out-of-scope numbers such as norms and citations.
 
-**Neuro-symbolic integration.** Our design is an instance of LLM-augmented knowledge graphs [10]: the model maps language to structure, and decisions are taken over a graph of observations [11] with cell-level provenance, following the observation pattern of the SSN/SOSA ontology [19].
+**Neuro-symbolic integration.** Our design is an instance of LLM-augmented knowledge graphs [10]: the model maps language to structure, and decisions are taken over a graph of observations [11] with cell-level provenance, following the observation pattern of SSN/SOSA [19].
 
-**Selective prediction, calibration and adaptation.** Selective classification trades coverage for risk [4] and is summarised by the area under the risk–coverage curve and its excess over an oracle [12]; expected calibration error measures confidence quality [13], and LLMs remain overconfident when asked for their certainty [14]. LoRA adapts compact models at low cost [5]; we use Qwen3 [15], Qwen2.5 [16] and Gemma 3 [17].
+**Selective prediction, calibration and adaptation.** Selective classification trades coverage for risk [4] and is summarised by the excess area under the risk–coverage curve [12]; expected calibration error measures confidence quality [13], and LLMs remain overconfident about their own certainty [14]. LoRA adapts compact models at low cost [5]; we use Qwen3 [15], Qwen2.5 [16] and Gemma 3 [17].
 
-**Data context.** Table extraction from heterogeneous scientific PDFs remains hard [18], and large water-quality compilations reuse published values whose metadata are often incomplete [20]–[23]; regional studies such as [24] are typical sources of such tables.
+**Data context.** Table extraction from scientific PDFs remains hard [18], and water-quality compilations reuse published values with incomplete metadata [20]–[23]; regional studies such as [24] are typical sources of such tables.
 
-## III. Benchmark and Systems
+## III. Methodology
 
-### A. Verified Tables and Paired Benchmark
+### A. Research Design and Hypotheses
 
-From 142 Kazakhstan hydrochemistry papers, 2,071 table cells (26 tables, 14 papers) were stored with unit, analyte, water body, site, period and cell coordinates. An LLM produced the pre-annotation; the author verified every value against page images (2,061 confirmed, 10 notation edits with equal values). A blind re-annotation of 112 cells reached Cohen's $\kappa$ = 0.963 (analyte) and 0.991 (water body) after alias normalisation (0.704 and 0.798 before).
+The study is a paired experiment: every system answers the same items, so differences are attributed to the system and not to the sample. The main factor is the design (direct judge $S_2$ versus neuro-symbolic verifier $S_3$); it is crossed with model size, model family and quantization by running every model in both roles with identical prompts.
 
-Items are split by document: DEV has 4 papers and 134 items (53 consistent $C$, 53 corrupted $X$, 28 distractors $D$); TEST has 8 papers and 410 items (160, 160, 90). The remaining 2 of the 14 papers were assigned to TEST but yielded no eligible items; they are excluded from fine-tuning data as well. A $C$ item states a printed value, an admissible rounding or a period maximum. An $X$ item multiplies the value by a factor from {1.2, 1.5, 2, 3, 5, 10} (97 items), transposes digits (19) or slips the unit prefix among mg, µg and g (44); it is accepted only if no same-analyte cell lies within 5 percent. A $D$ item is a number that is not the paper's measurement: a regulatory norm (27), a citation (27), another water body (18) or a year outside the table (18); its target verdict is *abstain*. Label-blind LLM writers produced all 544 Russian sentences. Surface features do not separate $C$ from $X$ (balanced accuracy 0.49 to 0.53).
+**Model selection.** The model grid was fixed in the frozen protocol (Section III-D) before any new test prediction. Three criteria defined it. (i) Open weights, so that every run can be repeated without changes of a hosted API. (ii) The deployment setting of a reviewer tool, one 16 GB consumer GPU: 14B is the largest model that fits at 4-bit, which sets the upper end of the range. (iii) Separation of factors: one family over an order of magnitude of size (Qwen3 1.7B, 4B, 8B, 14B), two other families of similar size (Qwen2.5-7B, Gemma-3-12B), Qwen3-VL-8B as the model of the original runs, and 8-bit versus 4-bit copies of the 4B and 8B models for quantization.
+
+**Hypotheses** (as stated in the frozen protocol):
+- **H1.** The judges' false alarms on $C \cup D$ stay above or comparable to the verifier's across size and family, or fall only for the largest models; replacing the verifier's parser changes recall and false alarms less than replacing the judge.
+- **H2.** The protocol fixed the test rather than a direction: whether judge confidence separates false alarms from correct answers (AUROC), and whether a gated judge reaches the verifier's recall at the verifier's coverage.
+- **H3.** A LoRA-tuned parser of at most 1.7B raises recall over a zero-shot parser of the same size and over the prompted 8B parser, lowers the verifier's abstention below 27–29 percent and keeps false alarms on $D$ near zero.
 
 ### B. Systems
 
-Every system maps a sentence $x$ and the gold tables $T_d$ of its paper to {consistent, contradicts, abstain}. Gold tables are given to all systems, so we evaluate claim checking, not PDF extraction. Fig. 1 shows the three systems on identical inputs.
+Every system maps a sentence $x$ and the gold tables $T_d$ of its paper to {consistent, contradicts, abstain} (Fig. 1). Gold tables are given to all systems, so we evaluate claim checking, not PDF extraction.
 
 ![Fig. 1. Architecture](fig0_architecture.png)  
 *Fig. 1. Systems compared on identical inputs. In the proposed verifier ($S_3$) the language model only parses; deterministic components decide, and the verdict carries the matched cell.*
 
-**Direct judge ($S_2$).** The model reads $x$, the linearised tables that contain the target analyte and a JSON list of all rows of that analyte, fills a frozen checklist (citation, norm, years in the sentence and in the tables, water body present) and outputs a verdict. The rows are selected with the gold analyte of the item, so the judge receives correct retrieval for free; this favours $S_2$. The prompt states the unit conversions (mg/L, µg, g) but asks for no explicit arithmetic.
+**Direct judge ($S_2$).** The model reads $x$, the linearised tables that contain the target analyte and a JSON list of all rows of that analyte, fills a frozen checklist (citation, norm, years, water body) and outputs a verdict. Rows are selected with the gold analyte, so the judge receives correct retrieval for free, which favours $S_2$. The prompt states the unit conversions but asks for no explicit arithmetic.
 
-**Neuro-symbolic verifier ($S_3$).** The model sees no table. It returns a tuple $\hat c$ = (analyte, values, unit, kind, water body, site, years, norm/citation/comparison flags). A deterministic linker maps the analyte to an ontology identifier, converts the unit, and selects the cells $M$ that match water body, site and period. With $v'$ the claim value in table units and $\epsilon$ the tolerance of printed precision,
+**Neuro-symbolic verifier ($S_3$).** The model sees no table. It returns a tuple $\hat c$ = (analyte, values, unit, kind, water body, site, years, norm/citation/comparison flags). A deterministic linker maps the analyte to an ontology identifier, converts the unit and selects the cells $M$ that match water body, site and period. With $v'$ the claim value in table units and $\epsilon$ the tolerance of printed precision,
 
 $$V(\hat c, T_d) = \begin{cases} \text{abstain}, & \text{flag}_{\text{norm}} \lor \text{flag}_{\text{cit}} \lor \text{out-of-scope} \lor M = \emptyset, \\ \text{consistent}, & \exists v_c \in M:\ |v_c - v'| \le \epsilon(v_c), \\ \text{contradicts}, & \text{otherwise.} \end{cases} \tag{1}$$
-
-Every verdict carries the coordinates of the matched cell (paper, table, row, column). The procedure for one claim is:
 
 **Algorithm 1. Neuro-symbolic verification of one claim.**
 1. $\hat c \leftarrow \text{Parse}_\theta(x)$ (LLM, no table access); if parsing fails, return abstain.
@@ -70,109 +70,123 @@ Every verdict carries the coordinates of the matched cell (paper, table, row, co
 5. $M \leftarrow$ cells of $T_d$ with analyte $a$ matching water body, site and period of $\hat c$; if the claim years lie outside the table periods or $M = \emptyset$, return abstain.
 6. If some $v_c \in M$ satisfies $|v_c - v'| \le \epsilon(v_c)$, return (consistent, $v_c$); otherwise return (contradicts, nearest $v_c$).
 
-**Baselines.** $S_1$ replaces the parser with a regular-expression extractor (50-substance dictionary, norm/citation/year filters). $S_{1g}$ adds the two DEV-tuned rules of $S_3$ (far values become contradictions when the analyte is resolved; rounding to printed precision counts as consistent). Both are reference points rather than held-out baselines: the dictionary and filters were developed earlier on the whole corpus, including the TEST papers, and $S_{1g}$ was assembled after the first TEST scoring.
+**Baselines.** $S_1$ replaces the parser with a regular-expression extractor (50-substance dictionary, norm/citation/year filters); $S_{1g}$ adds the two DEV-tuned rules of $S_3$. Both are reference points (†), not held-out baselines: the dictionary was developed on the whole corpus, including the TEST papers.
 
-### C. Protocol
+### C. Evaluation
 
-The original protocol (prompts, item hashes, writer brief, metrics) was frozen before any system was run and recorded with SHA-256 hashes in the repository; TEST was scored once. The extension reported here (more models, confidence, fine-tuning) was frozen in the same way before any new TEST prediction; all thresholds and hyper-parameters were chosen on DEV. Neither protocol was deposited in an external registry.
+**Metrics.** The two primary metrics, fixed in the protocol, are recall on $X$ (corrupted claims flagged as contradicts: what a reviewer gains) and false alarms on $C \cup D$ (correct or out-of-scope claims flagged: what a reviewer pays, since each flag is checked by hand). False alarms on $C$ (FAR) and on $D$ are reported separately; strict accuracy is secondary, because it rewards a system that never abstains.
 
-**Models.** Seven local GGUF models ran with llama.cpp at temperature 0, seed 42 and a 32,768-token context on one 16 GB GPU: Qwen3-1.7B/4B/8B and Qwen3-VL-8B in 8-bit, and Qwen2.5-7B, Gemma-3-12B and Qwen3-14B in 4-bit quantization. Each model served as $S_2$ and as the parser of $S_3$ with identical prompts; the reasoning (thinking) mode was switched off for all models. Qwen2.5-7B was available only as a 4-bit file, so for it model generation and quantization are confounded; a paired 8-bit versus 4-bit control was run for the 4B and 8B models. Unless stated otherwise, the 8B anchor is Qwen3-VL-8B used in text-only mode, the model of the original frozen runs; the judge and verifier labelled 8B below refer to it.
+**Statistics.** Intervals are 95 percent percentile bootstrap intervals over documents (2,000 resamples, seed 20261112), since items of one paper are not independent. Paired comparisons use the exact McNemar test [25] with Holm correction. A claim that one parser *replaces* another needs more than a non-significant test, so we report the bootstrap interval of the paired difference and the largest deficit it excludes; no margin was fixed in advance.
 
-**Selective prediction.** Judge confidence is $s(x) = \max(p_{\text{cons}}, p_{\text{contra}})$ from the verdict-token log-probabilities. Items on which the judge itself answers abstain count as abstentions. Distractors are not gated: the judge's verdicts on $D$ are unchanged, and its false alarms on $D$ are those of Table I. On the 320 $C \cup X$ items we report the area under the risk–coverage curve in excess of an oracle (E-AURC) [12], 10-bin ECE [13] and, at the hybrid's coverage, recall and false alarms of the gated judge.
+**Selective prediction.** Judge confidence is $s(x) = \max(p_{\text{cons}}, p_{\text{contra}})$ from verdict-token log-probabilities. On the 320 $C \cup X$ items we report E-AURC [12], 10-bin ECE [13], AUROC of confidence for false alarms within $C$, and recall of the judge gated at the verifier's coverage.
 
-**Fine-tuning.** Rank-16 LoRA ($\alpha$ = 32, dropout 0.05, 3 epochs, learning rate $2\cdot10^{-4}$) was trained for Qwen3-0.6B and Qwen3-1.7B on 3,200 synthetic parser examples generated from non-TEST tables. Fine-tuning and zero-shot rows of Table III ran in PyTorch (bfloat16) rather than llama.cpp. A leak check found zero overlap with the 10 TEST-assigned papers, their 1,577 measurement identifiers and 820 sentences (the 410 TEST sentences and their 410 template renderings). Ablations use 25 and 50 percent of the data and a variant without distractor examples.
+### D. Protocol and Reproducibility
 
-**Metrics.** The two primary metrics, both fixed in the frozen protocol, are recall on $X$ (the share of corrupted claims flagged as contradicts: what a reviewer gains) and false alarms on $C \cup D$ (the share of correct or out-of-scope claims flagged as contradicts: what a reviewer pays, since each flag is checked by hand). We report false alarms on $C$ (FAR) and on $D$ separately, because they fail for different reasons. Strict accuracy (consistent for $C$, contradicts for $X$, abstain for $D$) is secondary: it rewards a system that never abstains and hides the split between missed errors and false alarms. Abstention shares are reported next to recall, since a verifier can buy a low FAR by abstaining. For RQ2 we use E-AURC and ECE. For RQ3 we also report the share of fully correct parses, an intermediate metric that need not translate into better verdicts.
+Before any test prediction, prompts, item lists, the writer brief, model files and the analysis plan were fixed and their SHA-256 hashes committed to the repository. A hash is a fingerprint of a file: anyone can recompute it and confirm that nothing was changed after the results were known. TEST was scored once; thresholds and hyper-parameters were chosen on DEV. The protocols were not deposited in an external registry.
 
-**Statistics.** All metrics are reported with 95 percent percentile bootstrap intervals that resample documents (2,000 iterations, seed 20261112), because items of one paper are not independent. Paired comparisons on identical items use the exact McNemar test [25] with Holm correction within each primary family.
+Inference used llama.cpp b12282 on an RTX 4060 Ti (16 GB) at temperature 0, seed 42, with the reasoning mode off. LoRA (rank 16, $\alpha$ = 32, 3 epochs, learning rate $2\cdot10^{-4}$) was trained for Qwen3-0.6B and 1.7B in PyTorch on 3,200 synthetic parser examples from non-TEST tables; a leak check found zero overlap with TEST papers, measurement identifiers and sentences. Code, data, predictions and a script that recomputes every number in the tables are in the accompanying repository.
 
-**Reproducibility.** Inference used llama.cpp build b12282 (CUDA 12.4) on an NVIDIA RTX 4060 Ti (16 GB) with a Xeon E5-2683 v4 CPU and 64 GB RAM. Fine-tuning used Python 3.12.14, PyTorch 2.15.0 (CUDA 13.2) and Transformers 5.22.1, with our own LoRA module on 196 linear layers (10.1M trainable parameters, 1.7 percent of Qwen3-0.6B; 17.4M for Qwen3-1.7B), batch size 4 with 4 accumulation steps and seed 42; training took 1.8 h (0.6B) and 2.5 h (1.7B). Median latency per claim at 8-bit was 2.44 s (judge) and 2.25 s (parser) for the 4B model and 3.81 s and 3.78 s for the 8B model; the symbolic checks add negligible time. Code, prompts, data splits, predictions and the scripts that recompute every table are in the accompanying repository.
+## IV. Benchmark
 
-## IV. Results
+From 142 Kazakhstan hydrochemistry papers, 2,071 table cells (26 tables, 14 papers) were stored with unit, analyte, water body, site, period and cell coordinates. An LLM pre-annotated them; the author verified every value against page images, and a blind re-annotation of 112 cells reached Cohen's $\kappa$ of 0.96 (analyte) and 0.99 (water body).
 
-### A. Scale: Judges Are Unstable, the Verifier Is Not
+Items are split by paper: DEV has 4 papers and 134 items, TEST 8 papers and 410 items (160 consistent $C$, 160 corrupted $X$, 90 distractors $D$). A $C$ item states a printed value or an admissible rounding. An $X$ item multiplies the value by a factor of 1.2 to 10, transposes digits or slips the unit prefix (mg, µg, g; 44 items), and is kept only if no same-analyte cell lies within 5 percent. A $D$ item is a number that is not the paper's measurement (a norm, a citation, another water body, a year outside the table); its target verdict is abstain. Label-blind LLM writers produced the Russian sentences; surface features do not separate $C$ from $X$ (balanced accuracy 0.49 to 0.53).
 
-Table I and Fig. 2 give TEST results for all seven models. As judges, small and cross-family models mostly fail to flag corrupted claims (0.0 percent recall at 1.7B, 6.2 percent for Qwen2.5-7B, 30.0 percent for Gemma-3-12B); all of them trail their $S_3$ counterparts by 31.9 to 71.9 points (Holm $p \le 7.6\cdot10^{-7}$). At 8B the judges reach 60.0 to 70.0 percent recall but raise false alarms: 8.1 percent on $C$ and 16.7 percent on $D$ for Qwen3-8B, and 15.6 percent on $C$ for Qwen3-VL-8B (Holm $p = 5.2\cdot10^{-4}$ and $1.2\cdot10^{-3}$ for false alarms on $C \cup D$ against $S_3$). The 14B judge is the most balanced (62.5 percent recall, 4.4 percent FAR) but detects only 2 of 44 unit slips.
+## V. Results
 
-As parsers, the same seven models keep $S_3$ within 68.8 to 73.8 percent recall, 2.5 to 3.1 percent FAR and 0.0 to 2.2 percent false alarms on $D$, and catch 75.0 to 84.1 percent of unit slips; no parser differs significantly from the 8B anchor. Quantization shows the same asymmetry: moving the 4B judge from 8-bit to 4-bit raises its false alarms on $C \cup D$ by 2.8 points ($p$ = 0.039) and the 8B judge's false alarms on $D$ from 16.7 to 25.6 percent, while $S_3$ verdicts stay identical on 99.0 percent (4B) and 97.3 percent (8B) of items.
+### A. Scale (RQ1): Judges Are Unstable, the Verifier Is Not
 
-**TABLE I. TEST results by model (410 items, 8 papers). Recall on $X$ / FAR on $C$ / false alarms on $D$ / unit slips detected, in percent. Last row: $S_1$ in the judge columns, $S_{1g}$ in the verifier columns (†: reference point, dictionary developed on the whole corpus including TEST papers; Section III-B).**
+Table I is split by quantization; within each group the best value of each column is in bold. The judge columns vary widely: within 8-bit alone, recall ranges from 0.0 to 70.0 percent, and the model with the highest recall also has the highest FAR. The verifier columns are nearly constant: recall 68.1 to 73.8 percent and FAR 2.5 to 3.1 percent across all nine runs. The 1.7B, 4B, Qwen2.5-7B and Gemma-3-12B judges trail their own verifiers by 31.9 to 71.9 recall points (Holm $p \le 7.6\cdot10^{-7}$), and both 8B judges raise more false alarms on $C \cup D$ than the verifier (Holm $p \le 1.2\cdot10^{-3}$). Quantization affects the judge, not the verifier: at 4-bit the 8B judge's false alarms on $D$ rise from 16.7 to 25.6 percent, while verifier verdicts stay identical on 97 to 99 percent of items. H1 is supported.
 
-| Model | Quant. | $S_2$ Rec $X$ | $S_2$ FAR $C$ | $S_2$ FA $D$ | $S_2$ Unit | $S_3$ Rec $X$ | $S_3$ FAR $C$ | $S_3$ FA $D$ | $S_3$ Unit |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen3-1.7B | 8-bit | 0.0 | 0.0 | 10.0 | 0.0 | 71.9 | 3.1 | 2.2 | 75.0 |
-| Qwen3-4B | 8-bit | 36.9 | 5.0 | 6.7 | 0.0 | 68.8 | 3.1 | 0.0 | 77.3 |
-| Qwen2.5-7B | 4-bit | 6.2 | 1.2 | 0.0 | 0.0 | 70.0 | 2.5 | 2.2 | 84.1 |
-| Qwen3-8B | 8-bit | 60.0 | 8.1 | 16.7 | 2.3 | 69.4 | 3.1 | 0.0 | 77.3 |
-| Qwen3-VL-8B | 8-bit | 70.0 | 15.6 | 2.2 | 25.0 | 71.2 | 3.1 | 0.0 | 79.5 |
-| Gemma-3-12B | 4-bit | 30.0 | 1.2 | 3.3 | 0.0 | 71.2 | 3.1 | 0.0 | 79.5 |
-| Qwen3-14B | 4-bit | 62.5 | 4.4 | 7.8 | 4.5 | 73.8 | 3.1 | 0.0 | 79.5 |
-| Regex $S_1$ / Regex+rules $S_{1g}$ † | — | 56.2 | 5.0 | 30.0 | 2.3 | 78.8 | 3.1 | 11.1 | 84.1 |
+**TABLE I. TEST results by model (410 items, 8 papers), percent. Rec: recall on $X$; FAR: false alarms on $C$; FA $D$: false alarms on distractors; Unit: unit slips detected (of 44). Bold: best within the quantization group (not marked when all values are equal). 4-bit copies of Qwen3-4B and 8B are the quantization control. †: reference point, Section III-B.**
 
+| Model | $S_2$ Rec | $S_2$ FAR | $S_2$ FA $D$ | $S_2$ Unit | $S_3$ Rec | $S_3$ FAR | $S_3$ FA $D$ | $S_3$ Unit |
+|---|---|---|---|---|---|---|---|---|
+| **8-bit** | | | | | | | | |
+| Qwen3-1.7B | 0.0 | **0.0** | 10.0 | 0.0 | **71.9** | 3.1 | 2.2 | 75.0 |
+| Qwen3-4B | 36.9 | 5.0 | 6.7 | 0.0 | 68.8 | 3.1 | **0.0** | 77.3 |
+| Qwen3-8B | 60.0 | 8.1 | 16.7 | 2.3 | 69.4 | 3.1 | **0.0** | 77.3 |
+| Qwen3-VL-8B | **70.0** | 15.6 | **2.2** | **25.0** | 71.2 | 3.1 | **0.0** | **79.5** |
+| **4-bit** | | | | | | | | |
+| Qwen3-4B | 36.2 | 7.5 | 10.0 | 2.3 | 69.4 | 3.1 | **0.0** | 75.0 |
+| Qwen2.5-7B | 6.2 | **1.2** | **0.0** | 0.0 | 70.0 | **2.5** | 2.2 | **84.1** |
+| Qwen3-8B | 58.1 | 7.5 | 25.6 | 2.3 | 68.1 | **2.5** | **0.0** | 75.0 |
+| Gemma-3-12B | 30.0 | **1.2** | 3.3 | 0.0 | 71.2 | 3.1 | **0.0** | 79.5 |
+| Qwen3-14B | **62.5** | 4.4 | 7.8 | **4.5** | **73.8** | 3.1 | **0.0** | 79.5 |
+| $S_1$ / $S_{1g}$ † | 56.2 | 5.0 | 30.0 | 2.3 | 78.8 | 3.1 | 11.1 | 84.1 |
 
 ![Fig. 2. Scaling](fig1_scaling.png)  
-*Fig. 2. TEST recall on corrupted claims (a) and false-alarm rate on consistent claims (b) across seven models, with 95 percent document-level bootstrap intervals. Orange: direct judge; light blue: neuro-symbolic verifier under the frozen protocol; dark blue: the same parses re-scored with the post-hoc normalized linker (diagnostic only, Section IV-E).*
+*Fig. 2. TEST recall on corrupted claims (a) and false alarms on consistent claims (b) for the seven main runs, with 95 percent document-level bootstrap intervals. Orange: judge; light blue: verifier; dark blue: the same parses re-scored with a linker written after TEST (diagnostic only, Section V-E).*
 
-The verifier is not uniformly better. The judge's strict accuracy is higher for Qwen3-VL-8B (81.7 versus 76.1 percent) because the verifier abstains on 26.9 percent of corrupted and 29.4 percent of consistent items, and the regular-expression extractor with the same deterministic rules ($S_{1g}$) reaches higher recall than the 8B verifier (78.8 versus 71.2 percent, $p$ = 0.0018) at the price of 11.1 percent false alarms on distractors; part of this recall reflects a dictionary built with knowledge of the TEST papers.
+### B. Calibration (RQ2): Confidence Gating Does Not Replace Symbolic Abstention
 
-### B. Calibration: Confidence Gating Does Not Match Symbolic Abstention
+Judge confidence does separate false alarms from correct answers within $C$ (AUROC 0.84 to 1.00, Table II), so gating removes false alarms. But every judge is overconfident (ECE 0.20 to 0.49) and least confident on corrupted claims, so gating discards true contradictions first. At the verifier's coverage the best judge keeps 56.9 percent recall against the verifier's 71.2 percent (Fig. 3); a threshold chosen on DEV also fails to transfer to TEST. For H2 the answer is therefore split: confidence ranks errors well, but it cannot match the verifier at equal coverage.
 
-Could the judge simply abstain when unsure? On in-scope claims, Table II and Fig. 3 say no. All judges are overconfident (ECE 0.197 to 0.493). Their confidence does separate false alarms from correct answers within $C$ (AUROC 0.84 to 1.00; for Qwen2.5-7B and Gemma-3-12B it rests on only two false alarms each), so gating removes false alarms. But judges are least confident on corrupted claims, so gating discards true contradictions first. At the coverage of the 8B verifier (230 of 320 $C \cup X$ items, 71.9 percent), judge recall drops to 56.9 percent for Qwen3-VL-8B, 44.4 for Qwen3-14B, 31.9 for Qwen3-8B and 10.6 for Gemma-3-12B, against 71.2 percent for the verifier (McNemar on shared contradictions: 1 versus 17, $p = 1.4\cdot10^{-4}$ for the best judge). A threshold fixed on DEV also fails to transfer: on TEST it yields 82.5 to 90.0 percent coverage instead of 71.9 for six of the seven models.
+**TABLE II. Selective prediction on TEST $C \cup X$ ($n$ = 320), judges gated at the verifier's coverage (71.9 percent). —: not defined. Qwen3-1.7B raised no false alarm on $C$, so AUROC has no negative class; the verifier gives no confidence score, so the confidence metrics do not apply to it.**
 
-**TABLE II. Selective prediction on TEST $C \cup X$ ($n$ = 320). Judge gated at the verifier's coverage (71.9 percent). AUROC: separation of false alarms within $C$ (Qwen3-1.7B has none).**
-
-| Judge | Rec $X$ at matched coverage [CI] | FAR among answered $C$ | E-AURC | ECE | AUROC on $C$ |
+| Judge | Rec $X$ [CI] | FAR answ. $C$ | E-AURC | ECE | AUROC |
 |---|---|---|---|---|---|
 | Qwen3-1.7B | 0.0 [0.0; 0.0] | 0.0 | 0.233 | 0.493 | — |
 | Qwen3-4B | 20.0 [7.7; 34.2] | 3.6 | 0.171 | 0.287 | 0.968 |
 | Qwen2.5-7B | 0.0 [0.0; 0.0] | 0.0 | 0.227 | 0.407 | 1.000 |
 | Qwen3-8B | 31.9 [19.8; 44.8] | 5.0 | 0.169 | 0.217 | 0.901 |
-| Qwen3-VL-8B | 56.9 [45.2; 69.7] | 5.1 | 0.059 | 0.198 | 0.874 |
+| Qwen3-VL-8B | 56.9 [45.2; 69.7] | 5.1 | **0.059** | 0.198 | 0.874 |
 | Gemma-3-12B | 10.6 [2.2; 22.2] | 0.0 | 0.167 | 0.336 | 0.946 |
-| Qwen3-14B | 44.4 [31.2; 58.9] | 2.3 | 0.104 | 0.197 | 0.841 |
-| Verifier $S_3$ (Qwen3-VL-8B) | 71.2 [54.7; 87.5] | 4.4 | — | — | — |
-
+| Qwen3-14B | 44.4 [31.2; 58.9] | 2.3 | 0.104 | **0.197** | 0.841 |
+| Verifier $S_3$ | **71.2 [54.7; 87.5]** | 4.4 | — | — | — |
 
 ![Fig. 3. Risk-coverage](fig2_risk_coverage.png)  
-*Fig. 3. (a) Selective risk–coverage of gated judges on TEST $C \cup X$; the diamond marks the Qwen3-VL-8B verifier (71.9 percent coverage, 3.5 percent risk). (b) Reliability diagram (10 bins).*
+*Fig. 3. (a) Risk–coverage of gated judges on TEST $C \cup X$; the diamond marks the verifier (71.9 percent coverage, 3.5 percent risk). (b) Reliability diagram (10 bins): points below the diagonal mean overconfidence.*
 
-### C. Fine-Tuning: A 0.6B Parser Matches an 8B Parser
+### C. Fine-Tuning (RQ3): A 0.6B Parser Replaces an 8B Parser
 
-Table III compares parsers inside the same verifier. LoRA doubles the share of fully correct parses of Qwen3-0.6B (31.9 to 65.6 percent) and raises that of Qwen3-1.7B from 52.4 to 69.8 percent, above the prompted 8B parser (53.2 percent). A quarter of the data already gives 69.5 percent. Downstream, the fine-tuned 0.6B parser matches the 8B parser in recall (70.0 versus 71.2 percent, $p$ = 0.85) and in false alarms on $C \cup D$ ($p$ = 1), and it cuts false alarms on distractors from 13.3 percent (zero-shot) to 1.1 percent ($p = 9.8\cdot10^{-4}$), against 11.1 percent for the rule-based extractor ($p = 3.9\cdot10^{-3}$). Removing distractors from the training data doubles false alarms on $D$ (3.3 to 6.7 percent for 1.7B), so the synthetic distractors teach the parser what is out of scope.
+Table III compares parsers inside the same verifier; the column Δ gives the paired recall difference to the 8B parser with its 95 percent interval. LoRA lifts the 0.6B parser by 16.9 recall points over its zero-shot version and cuts its false alarms on $D$ from 13.3 to 1.1 percent ($p = 9.8\cdot10^{-4}$); removing distractors from the training data doubles them for the 1.7B parser, so the synthetic distractors teach the parser what is out of scope. Against the 8B parser the 0.6B LoRA parser is non-inferior, not better: the interval excludes a deficit larger than 7.4 points, with 13 times fewer parameters after under two hours of training. The 1.7B LoRA interval is too wide (−16.2 to +8.7) for the same conclusion. H3 is therefore partly supported: the gain over the same-size zero-shot parser holds, the gain over the 8B parser does not, and abstention stays at 28 percent.
 
-Better parsing does not always translate into better verdicts: the 1.7B parser's recall falls from 74.4 percent (zero-shot) to 69.4 percent after fine-tuning, because its more precise site names fail the linker's exact site matching.
+**TABLE III. Parsers inside the verifier on TEST (410 items). Δ: recall difference to the Qwen3-VL-8B parser, points [95 percent paired bootstrap CI]. Rows other than Qwen3-VL-8B ran in PyTorch (bfloat16). †: reference point.**
 
-**TABLE III. Parsers inside the verifier on TEST (410 items). Rows other than Qwen3-VL-8B ran in PyTorch (bfloat16), so zero-shot Qwen3-1.7B differs from its 8-bit llama.cpp run in Table I (74.4 versus 71.9 percent recall). †: reference point (Section III-B).**
-
-| Parser | Correct parses | Rec $X$ [CI] | FAR $C$ | FA $D$ | Strict acc. |
+| Parser | Correct parses | Rec $X$ | Δ Rec $X$ [CI] | FAR $C$ | FA $D$ |
 |---|---|---|---|---|---|
-| Qwen3-VL-8B, prompted | 53.2 | 71.2 [54.7; 87.5] | 3.1 | 0.0 | 76.1 |
-| Qwen3-0.6B, zero-shot | 31.9 | 53.1 [38.8; 69.8] | 1.9 | 13.3 | 61.5 |
-| **Qwen3-0.6B, LoRA** | **65.6** | **70.0 [56.7; 84.2]** | 2.5 | **1.1** | **76.3** |
-| Qwen3-1.7B, zero-shot | 52.4 | 74.4 [61.6; 87.8] | 3.1 | 2.2 | 75.6 |
-| Qwen3-1.7B, LoRA | 69.8 | 69.4 [57.3; 82.5] | 1.2 | 3.3 | 72.9 |
-| Qwen3-1.7B, LoRA, 25 % data | 69.5 | 66.9 [53.8; 80.0] | 1.2 | 2.2 | 72.2 |
-| Qwen3-1.7B, LoRA, no distractors | 62.0 | 70.6 [60.4; 82.7] | 1.2 | 6.7 | 73.2 |
-| Regex + rules ($S_{1g}$) † | — | 78.8 [65.1; 91.2] | 3.1 | 11.1 | 78.8 |
+| Qwen3-VL-8B, prompted | 53.2 | 71.2 | 0 | 3.1 | **0.0** |
+| Qwen3-0.6B, zero-shot | 31.9 | 53.1 | −18.1 [−26.9; −8.5] | 1.9 | 13.3 |
+| **Qwen3-0.6B, LoRA** | **65.6** | **70.0** | **−1.2 [−7.4; 3.9]** | 2.5 | 1.1 |
+| Qwen3-1.7B, zero-shot | 52.4 | 74.4 | 3.1 [−3.1; 9.9] | 3.1 | 2.2 |
+| Qwen3-1.7B, LoRA | 69.8 | 69.4 | −1.9 [−16.2; 8.7] | 1.2 | 3.3 |
+| Qwen3-1.7B, LoRA, 25 % data | 69.5 | 66.9 | −4.4 [−18.1; 6.5] | 1.2 | 2.2 |
+| Qwen3-1.7B, LoRA, no distractors | 62.0 | 70.6 | −0.6 [−15.7; 10.5] | 1.2 | 6.7 |
+| Regex + rules ($S_{1g}$) † | — | 78.8 | 7.5 [0.7; 14.6] | 3.1 | 11.1 |
 
+### D. Real Sentences
 
-### D. Comparison with Prior Work and Trade-offs
+To test transfer beyond synthetic sentences we use 201 sentences quoted from nine further published papers (five Russian, two Kazakh, two English) outside the benchmark and the fine-tuning data. Every system ran once under a protocol frozen before the run. The first author then checked the tables and labels against page images without seeing any system output (agreement with the pre-annotation in 196 of 201 sentences; 3 left undecided and excluded). Table IV covers the 163 in-domain sentences, which contain 27 real contradictions between a paper's text and its own tables.
 
-Published numbers are not directly comparable with ours: the datasets, claim types and label sets differ, so we compare patterns rather than scores. First, SciTabAlign reports correct verdicts grounded in the wrong cells for up to 88 percent of claims [2]; our 8B judge shows the same symptom in another form, flagging 15.6 percent of correct claims, while the verifier's verdicts point to a specific cell that a reviewer can open. Second, the SciTab error audit attributes about half of program-execution errors to grounding [6]; in our verifier, too, the residual errors are linking errors rather than language errors (Section IV-E). Third, on PRISMM-Bench even large multimodal models stay between 27.8 and 53.9 percent accuracy on real inconsistencies [8], which matches the instability of our local judges (0.0 to 70.0 percent recall) and argues against relying on a judge alone. Fourth, statcheck shows that deterministic recomputation scales to whole literatures [9]; our verifier extends this idea from test statistics in text to tables with physical units, with the language model used only for parsing.
+Real prose is much harder for every system, yet the ranking of Section V-A holds. The 8B and 14B judges detect none of the 27 contradictions, and the Qwen3-8B judge flags 19.7 percent of correct sentences. The 0.6B LoRA verifier detects 8 (exact McNemar $p$ = 0.008 against the 8B judge) and, with the revised linker frozen before this run, flags 1.4 percent of correct sentences. On the ninth paper, whose analyte lies outside the knowledge base (20 sentences), the verifiers raise no false alarm, whereas the judges flag 20 to 30 percent of correct sentences. Most real contradictions concern value ranges, site rankings or norm exceedances rather than one value, and the 0.6B verifier abstains on 17 of the 27.
 
-The trade-offs are clear. The verifier buys low false alarms with abstention (about 27 to 29 percent of $C$ and $X$ items), whereas the judge always answers. The 0.6B LoRA parser gives the quality of the 8B parser with about 13 times fewer parameters, at the cost of a one-off training run of under two hours on one consumer GPU.
+**TABLE IV. Real sentences from nine unseen papers: 163 in-domain items (71 $C$, 27 $X$, 65 $D$), author labels. Percent; Rec $X$ with the number detected and a 95 percent bootstrap CI over 8 papers. Rev.: revised linker, frozen before the run. †: reference point.**
 
-### E. Where the Remaining Errors Are (Post-hoc Diagnostic)
+| System | Rec $X$ (of 27) [CI] | FAR $C$ | FA $D$ |
+|---|---|---|---|
+| Judge Qwen3-VL-8B | 0.0 (0) [0.0; 0.0] | **1.4** | 13.8 |
+| Judge Qwen3-8B | 11.1 (3) [0.0; 23.8] | 19.7 | 26.2 |
+| Judge Qwen3-14B | 0.0 (0) [0.0; 0.0] | 2.8 | **9.2** |
+| Verifier, Qwen3-VL-8B | 14.8 (4) [0.0; 25.0] | 7.0 | 18.5 |
+| Verifier, Qwen3-14B | 22.2 (6) [0.0; 36.4] | 7.0 | 13.8 |
+| Verifier, 0.6B LoRA | **29.6 (8)** [8.3; 41.3] | 7.0 | 15.4 |
+| Verifier, 0.6B LoRA, rev. | **29.6 (8)** [0.0; 43.8] | **1.4** | 15.4 |
+| Regex + rules ($S_{1g}$) † | 22.2 (6) [0.0; 40.9] | 7.0 | 13.8 |
 
-Since recall is flat across parsers from 0.6B to 14B, the bottleneck should lie after the parser. The verifier's abstentions on TEST trace to the linker: analytes without cells in the paper, unmatched site names, claims stated as upper or lower bounds, and units outside the mass-concentration family. After TEST scoring we re-scored the same cached parses with a linker that adds unit families, compound analyte aliases and decoupled water-body and site matching. All seven parsers then reach 88.1 to 91.9 percent recall at unchanged FAR, and the rule-based extractor reaches 82.5 percent. Because this linker was written after seeing TEST errors, we treat it as a diagnostic, not as a result; its prospective validation on new papers is left to the journal version.
+### E. What the Verifier Buys
 
-## V. Threats to Validity
+The verifier does not find many more errors than the best judge; its value is that it is predictable and cheap to check. Against the most sensitive judge (Qwen3-VL-8B) it raises five times fewer false alarms on correct claims (3.1 versus 15.6 percent), finds three times more unit slips (79.5 versus 25.0 percent), keeps the same quality on every model from 0.6B to 14B, and points each flag to one table cell. It pays with abstention: it declines about 28 percent of $C$ and $X$ items, and its strict accuracy is lower than that judge's (76.1 versus 81.7 percent). The regex extractor with the same rules reaches higher recall (78.8 percent) at 11.1 percent false alarms on distractors, partly because its dictionary was built with knowledge of TEST.
 
-**Synthetic sentences.** All sentences were written by LLMs blind to labels and may differ from authors' wording; preliminary checks on real paper prose give substantially lower recall for all systems, mainly because real sentences pack several values, sites and years into one clause. **Perfect tables.** Systems receive gold tables; extractors we tested recover only 20.4 to 33.3 percent of these cells without gold-aligned grids. **Sample.** TEST has eight papers, so intervals are wide (the 8B verifier's recall spans 54.7 to 87.5 percent). **Frozen protocol.** Both protocols were frozen with hashes in the repository, not deposited in an external registry; the extension was frozen after the original TEST had been scored once. **Baselines.** The rule-based filters were developed earlier on documents now in TEST, and $S_{1g}$ was assembled after the first scoring. **Models and prompting.** Only local models up to 14B were tested, larger ones in 4-bit; Qwen2.5-7B only in 4-bit. Judges ran without a reasoning mode and without an explicit unit-conversion step, which may understate their detection of unit slips; proprietary judges may behave differently. **Domain.** All papers are Kazakhstan hydrochemistry papers.
+These patterns agree with prior work. SciTabAlign finds correct verdicts grounded in the wrong cells [2], and the SciTab error audit attributes half of the errors to grounding [6]; in our verifier, too, the remaining errors are linking errors, not language errors. A linker written after TEST, re-scoring the same cached parses, lifts all seven parsers to 88 to 92 percent recall at unchanged FAR; because it was built after seeing TEST errors, we treat it as a diagnostic only.
 
-## VI. Conclusion
+## VI. Threats to Validity
 
-Across seven open-weight models, direct LLM judges of numeric claims are unstable with scale, family and quantization: small judges miss most contradictions, and the stronger ones raise false alarms and miss unit slips. Confidence-based abstention does not fix this, because judges are least confident exactly on contradictions. A neuro-symbolic design in which the model only parses is stable across all seven models, and a leak-free LoRA-tuned 0.6B parser is enough to match an 8B parser while suppressing alarms on out-of-scope numbers. For reviewer-facing tools we recommend small fine-tuned parsers with symbolic checks, with abstention reported next to recall and false alarms. Next we test the revised linker prospectively on new papers in Russian, Kazakh and English and train paragraph-level claim extraction for real prose.
+**Synthetic and real sentences.** The main benchmark uses LLM-written sentences. The real set (Section V-D) has only 27 contradictions, so its intervals are wide; its tables were extracted by an LLM from page images and checked by one annotator. **Perfect tables.** Systems receive gold tables; table extractors we tested recover only 20 to 33 percent of these cells. **Sample.** TEST has eight papers, so intervals are wide. **Protocol.** Hashes were committed to the repository, not to an external registry; the extension was frozen after the original TEST had been scored once. **Baselines.** The rule-based dictionary saw TEST papers. **Models.** Only local models up to 14B were tested, without a reasoning mode; Qwen2.5-7B only in 4-bit; proprietary judges may behave differently. **Domain.** All papers are Kazakhstan hydrochemistry papers.
+
+## VII. Conclusion
+
+Across seven open-weight models, direct LLM judges of numeric claims are unstable with scale, family and quantization: small judges miss most contradictions, and the stronger ones raise false alarms and miss unit slips. Confidence-based abstention does not fix this, because judges are least confident exactly on contradictions. A neuro-symbolic design in which the model only parses is stable across all models, and a leak-free LoRA-tuned 0.6B parser is non-inferior to an 8B parser while suppressing alarms on out-of-scope numbers. For reviewer-facing tools we recommend small fine-tuned parsers with symbolic checks, with abstention reported next to recall and false alarms. On real prose every system is still weak, mainly because real claims state ranges, rankings and exceedances rather than one value; claim decomposition for such sentences is our next step.
 
 ## Acknowledgment
 

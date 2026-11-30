@@ -17,7 +17,8 @@ P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
 
 MODELS = ["qwen3-1.7b", "qwen3-4b", "qwen2.5-7b", "qwen3-8b", "qwen3-vl-8b", "gemma3-12b", "qwen3-14b"]
 QUANT = {"qwen3-1.7b": "8-bit", "qwen3-4b": "8-bit", "qwen2.5-7b": "4-bit", "qwen3-8b": "8-bit",
-         "qwen3-vl-8b": "8-bit", "gemma3-12b": "4-bit", "qwen3-14b": "4-bit"}
+         "qwen3-vl-8b": "8-bit", "gemma3-12b": "4-bit", "qwen3-14b": "4-bit",
+         "qwen3-4b-q4km": "4-bit", "qwen3-8b-q4km": "4-bit"}
 
 # ---- numbers as printed in the paper (percent, one decimal; E-AURC/ECE/AUROC three decimals)
 PAPER_T1 = {  # model: ((S2 rec, FAR C, FA D, unit), (S3 rec, FAR C, FA D, unit))
@@ -29,6 +30,19 @@ PAPER_T1 = {  # model: ((S2 rec, FAR C, FA D, unit), (S3 rec, FAR C, FA D, unit)
     "gemma3-12b": ((30.0, 1.2, 3.3, 0.0), (71.2, 3.1, 0.0, 79.5)),
     "qwen3-14b": ((62.5, 4.4, 7.8, 4.5), (73.8, 3.1, 0.0, 79.5)),
     "rules": ((56.2, 5.0, 30.0, 2.3), (78.8, 3.1, 11.1, 84.1)),
+    # 4-bit copies of the 4B and 8B models (quantization control rows of Table I)
+    "qwen3-4b-q4km": ((36.2, 7.5, 10.0, 2.3), (69.4, 3.1, 0.0, 75.0)),
+    "qwen3-8b-q4km": ((58.1, 7.5, 25.6, 2.3), (68.1, 2.5, 0.0, 75.0)),
+}
+# Table III column "Delta Rec X": recall difference to the Qwen3-VL-8B parser, points [95 % CI]
+PAPER_T3_DELTA = {
+    "finetune/pred_s3_qwen3_0.6b_zs": (-18.1, -26.9, -8.5),
+    "finetune/pred_s3_qwen3_0.6b_lora": (-1.2, -7.4, 3.9),
+    "finetune/pred_s3_qwen3_1.7b_zs": (3.1, -3.1, 9.9),
+    "finetune/pred_s3_qwen3_1.7b_lora": (-1.9, -16.2, 8.7),
+    "finetune/pred_s3_qwen3_1.7b_lora_25": (-4.4, -18.1, 6.5),
+    "finetune/pred_s3_qwen3_1.7b_lora_nodist": (-0.6, -15.7, 10.5),
+    "frozen/pred_regex_glue": (7.5, 0.7, 14.6),
 }
 PAPER_T2 = {  # model: (rec, lo, hi, FAR answered C, E-AURC, ECE, AUROC or None)
     "qwen3-1.7b": (0.0, 0.0, 0.0, 0.0, 0.233, 0.493, None),
@@ -48,6 +62,13 @@ PAPER_T3 = {  # file stem: (label, correct parses, rec, lo, hi, FAR C, FA D, str
     "finetune/pred_s3_qwen3_1.7b_lora_25": ("Qwen3-1.7B, LoRA, 25 % data", 69.5, 66.9, 53.8, 80.0, 1.2, 2.2, 72.2),
     "finetune/pred_s3_qwen3_1.7b_lora_nodist": ("Qwen3-1.7B, LoRA, no distractors", 62.0, 70.6, 60.4, 82.7, 1.2, 6.7, 73.2),
     "frozen/pred_regex_glue": ("Regex + rules (S1g)", None, 78.8, 65.1, 91.2, 3.1, 11.1, 78.8),
+}
+# Table IV (real sentences, 163 in-domain items): system -> (rec %, detected, lo, hi, FAR C %, FA D %)
+PAPER_T4 = {
+    "s2_qwen3-vl-8b": (0.0, 0, 0.0, 0.0, 1.4, 13.8), "s2_qwen3-8b": (11.1, 3, 0.0, 23.8, 19.7, 26.2),
+    "s2_qwen3-14b": (0.0, 0, 0.0, 0.0, 2.8, 9.2), "s3_qwen3-vl-8b_strict": (14.8, 4, 0.0, 25.0, 7.0, 18.5),
+    "s3_qwen3-14b_strict": (22.2, 6, 0.0, 36.4, 7.0, 13.8), "s3_qwen3_0.6b_lora_strict": (29.6, 8, 8.3, 41.3, 7.0, 15.4),
+    "s3_qwen3_0.6b_lora_norm": (29.6, 8, 0.0, 43.8, 1.4, 15.4), "s1g_regex_glue_strict": (22.2, 6, 0.0, 40.9, 7.0, 13.8),
 }
 PARSE_KEY = {"frozen/pred_hybrid": "hybrid_8b"}
 
@@ -83,6 +104,8 @@ def main():
     # The paper reports the frozen original runs for Qwen3-VL-8B (llm_judge / hybrid).
     rows[4] = ("qwen3-vl-8b", "frozen/pred_llm_judge", "frozen/pred_hybrid")
     rows.append(("rules", "frozen/pred_regex", "frozen/pred_regex_glue"))
+    for m in ("qwen3-4b", "qwen3-8b"):
+        rows.append((f"{m}-q4km", f"scaling/quant_control/preds_s2_{m}-q4km", f"scaling/quant_control/preds_s3_{m}-q4km"))
     for m, s2, s3 in rows:
         cells = []
         for role, stem, want in (("S2", s2, PAPER_T1[m][0]), ("S3", s3, PAPER_T1[m][1])):
@@ -129,6 +152,12 @@ def main():
              check(f"T3 {label} fa_d", pct(sm["fa_D"][0]), fad),
              check(f"T3 {label} strict", pct(sm["strict"][0]), strict)]
         out["table3"][stem] = sm
+        if stem in PAPER_T3_DELTA:
+            d = M.paired_diff(B, pred(stem), pred("frozen/pred_hybrid"), B.cls("X"),
+                              lambda p, i: int(p[i] == "contradicts"))
+            for nm, g, w in zip(("delta", "delta lo", "delta hi"), d, PAPER_T3_DELTA[stem]):
+                check(f"T3 {label} {nm}", pct(g), w)
+            out["table3"][stem + "/delta_recall_vs_8b"] = d
         md.append(f"| {label} | {r[0]} | {r[1]} [{r[2]}; {r[3]}] | {r[4]} | {r[5]} | {r[6]} |")
     md.append("")
     md.append("*Correct parses are taken from the pipeline output `pipeline_outputs/parse_accuracy.csv` "
@@ -167,6 +196,33 @@ def main():
         agree = 100.0 * sum(a[i] == b[i] for i in B.ids) / len(B.ids)
         check(f"text S3 8-bit vs 4-bit agreement {m}", agree, want)
         out["text"][f"quant agreement {m}"] = agree
+
+    # ---------------- Table IV: real sentences (author labels; 'unsure' excluded; in-domain papers only)
+    real = [x for x in M.read_csv(P("data", "real_sentences.csv"))
+            if x["claim_scope"] == "hydrochem_claim" and x["in_kb_domain"] == "1" and x["author_label"] != "unsure"]
+    rdocs = sorted({x["doc_id"] for x in real})
+    ridx = {d: k for k, d in enumerate(rdocs)}
+    rsamples = M.boot_resamples(len(rdocs))
+    md += ["", f"## Table IV. Real sentences (n = {len(real)}, {len(rdocs)} papers)", "",
+           "| System | Rec X (detected) [CI] | FAR C | FA D |", "|---|---|---|---|"]
+
+    def rate(items, p):
+        acc = [[0, 0] for _ in rdocs]
+        for x in items:
+            acc[ridx[x["doc_id"]]][0] += int(p[x["claim_id"]] == "contradicts")
+            acc[ridx[x["doc_id"]]][1] += 1
+        return M.cluster_ci([tuple(a) for a in acc], rsamples), sum(a for a, _ in acc)
+
+    for k, w in PAPER_T4.items():
+        p = M.read_csv(P("predictions", "real", f"pred_{k}.csv"))
+        p = {x["claim_id"]: x["verdict"] for x in p}
+        (rx, lo, hi), kx = rate([x for x in real if x["author_label"] == "contradicts"], p)
+        (fc, _, _), _ = rate([x for x in real if x["author_label"] == "consistent"], p)
+        (fd, _, _), _ = rate([x for x in real if x["author_label"] == "abstain"], p)
+        c = [check(f"T4 {k} {n}", g, v) for n, g, v in
+             zip(("rec", "detected", "lo", "hi", "far_c", "fa_d"), (pct(rx), kx, pct(lo), pct(hi), pct(fc), pct(fd)), w)]
+        out.setdefault("table4", {})[k] = {"recall_X": [rx, lo, hi], "detected": kx, "far_C": fc, "fa_D": fd}
+        md.append(f"| {k} | {c[0]} ({kx}) [{c[2]}; {c[3]}] | {c[4]} | {c[5]} |")
 
     # ---------------- report
     bad = [c for c in checks if not c[3]]
