@@ -1,8 +1,8 @@
 """Architecture diagram for the IEEE DG 2027 variant-A manuscript.
 
 Writes docs/ieee_dg2027/fig0_architecture.{png,svg}. Deterministic; re-running
-overwrites the same files (no timestamps embedded).
-Run with any Python that has matplotlib (system Python 3.14 in this workspace).
+overwrites the same files (no timestamps embedded). All three lanes share one
+column grid, so boxes and arrows line up.
 """
 import os
 
@@ -47,61 +47,75 @@ def main():
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    # Inputs
-    box(ax, 0.0, 0.56, 0.12, 0.18, "Claim sentence $x$\n(Russian,\nlabel-blind)", fc="white", bold=True)
-    box(ax, 0.0, 0.18, 0.12, 0.24, "Gold tables $T_d$\ncells with\nprovenance\n(paper, table,\nrow, column)",
+    # one column grid for all lanes: five columns of width W with gap G; verdict on the right
+    W, G, X0 = 0.125, 0.022, 0.165
+    col = [X0 + k * (W + G) for k in range(5)]
+    span2 = 2 * W + G  # a box spanning two columns
+    R2, R3, R1 = (0.78, 0.14), (0.42, 0.21), (0.08, 0.14)  # (y, height) of the S2, S3, S1 rows
+    c2, c3, c1 = R2[0] + R2[1] / 2, R3[0] + R3[1] / 2, R1[0] + R1[1] / 2
+    VX, VW = col[4] + W + 0.025, 0.085
+    vx = VX + VW / 2
+
+    # inputs, centred on the S3 row and on the S1 row
+    box(ax, 0.008, c3 - 0.09, 0.127, 0.18, "Claim sentence $x$\n(Russian,\nlabel-blind)", fc="white", bold=True)
+    box(ax, 0.008, c1 - 0.07, 0.127, 0.25, "Gold tables $T_d$\ncells with\nprovenance\n(paper, table,\nrow, column)",
         fc="white", bold=True)
 
-    # Lane S2: direct judge
-    ax.text(0.16, 0.945, "$S_2$: direct LLM judge (baseline)", fontsize=8.5, style="italic")
-    box(ax, 0.16, 0.78, 0.24, 0.14, "LLM judge (1.7B-14B)\nsentence + linearised tables\n+ frozen checklist")
-    box(ax, 0.44, 0.78, 0.22, 0.14, "Confidence gate (RQ2)\n$s(x)=\\max(p_{cons},p_{contra})\\geq\\tau$", fc=BLUE)
+    # lane S2: direct judge
+    ax.text(col[0], R2[0] + R2[1] + 0.025, "$S_2$: direct LLM judge (baseline)", fontsize=8.5, style="italic")
+    box(ax, col[0], R2[0], span2, R2[1], "LLM judge (1.7B-14B)\nsentence + linearised tables\n+ frozen checklist")
+    box(ax, col[2], R2[0], span2, R2[1], "Confidence gate (RQ2)\n$s(x)=\\max(p_{cons},p_{contra})\\geq\\tau$", fc=BLUE)
 
-    # Lane S3: proposed verifier
-    ax.text(0.16, 0.655, "$S_3$: neuro-symbolic verifier (proposed)", fontsize=8.5, style="italic",
+    # lane S3: proposed verifier
+    ax.text(col[0], R3[0] + R3[1] + 0.025, "$S_3$: neuro-symbolic verifier (proposed)", fontsize=8.5, style="italic",
             color=NEWEDGE)
-    box(ax, 0.16, 0.42, 0.13, 0.21, "Parser LLM\n(sees no table)\nprompted 0.6B-14B\nor LoRA 0.6B (RQ3)",
-        fc=NEW, ec=NEWEDGE, lw=1.5)
-    box(ax, 0.315, 0.42, 0.14, 0.21, "Claim tuple $\\hat c$\nanalyte, values,\nunit, kind,\nwater body, site,\nyears, flags",
-        fc="white")
-    box(ax, 0.48, 0.42, 0.13, 0.21, "Symbolic linker\nontology id,\nunit conversion,\ncell selection $M$")
-    box(ax, 0.635, 0.42, 0.13, 0.21, "Scope checks\nnorm, citation,\nother object, year\n$\\Rightarrow$ abstain",
-        fc=NEW, ec=NEWEDGE, lw=1.5)
-    box(ax, 0.79, 0.42, 0.10, 0.21, "Value check\n$|v_c-v'|$\n$\\leq\\epsilon(v_c)$")
+    texts = ["Parser LLM\n(sees no table)\nprompted 0.6B-14B\nor LoRA 0.6B (RQ3)",
+             "Claim tuple $\\hat c$\nanalyte, values,\nunit, kind,\nwater body, site,\nyears, flags",
+             "Symbolic linker\nontology id,\nunit conversion,\ncell selection $M$",
+             "Scope checks\nnorm, citation,\nother object, year\n$\\Rightarrow$ abstain",
+             "Value check\n$|v_c-v'|\\leq\\epsilon(v_c)$"]
+    styles = [dict(fc=NEW, ec=NEWEDGE, lw=1.5), dict(fc="white"), {}, dict(fc=NEW, ec=NEWEDGE, lw=1.5), {}]
+    for x, tx, st in zip(col, texts, styles):
+        box(ax, x, R3[0], W, R3[1], tx, **st)
 
-    # Lane S1: rules
-    ax.text(0.16, 0.255, "$S_1$ / $S_{1g}$: rule-based baselines", fontsize=8.5, style="italic")
-    box(ax, 0.16, 0.08, 0.29, 0.15, "Regex extractor\n(50-substance dictionary,\nnorm / citation / year filters)")
+    # lane S1: rules
+    ax.text(col[0], R1[0] + R1[1] + 0.025, "$S_1$ / $S_{1g}$: rule-based baselines", fontsize=8.5, style="italic")
+    box(ax, col[0], R1[0], span2, R1[1], "Regex extractor\n(50-substance dictionary,\nnorm / citation / year filters)")
 
-    # Output
-    box(ax, 0.915, 0.36, 0.085, 0.33, "Verdict\nconsistent\ncontradicts\nabstain\n+ matched\ncell",
+    # output
+    box(ax, VX, R3[0] - 0.06, VW, R3[1] + 0.12, "Verdict\nconsistent\ncontradicts\nabstain\n+ matched\ncell",
         fc="white", bold=True)
 
-    # Claim -> three lanes
-    line(ax, [(0.12, 0.65), (0.14, 0.65)])
-    line(ax, [(0.14, 0.155), (0.14, 0.85)])
-    arrow(ax, 0.14, 0.85, 0.16, 0.85)
-    arrow(ax, 0.14, 0.525, 0.16, 0.525)
-    arrow(ax, 0.14, 0.155, 0.16, 0.155)
-    # Tables -> judge (top route) and -> linker (bottom route), dashed
-    line(ax, [(0.12, 0.38), (0.13, 0.38), (0.13, 0.995), (0.37, 0.995)], ls="--")
-    arrow(ax, 0.37, 0.995, 0.37, 0.92, ls="--")
-    line(ax, [(0.12, 0.30), (0.545, 0.30)], ls="--")
-    arrow(ax, 0.545, 0.30, 0.545, 0.42, ls="--")
-    # S2 chain
-    arrow(ax, 0.40, 0.85, 0.44, 0.85)
-    line(ax, [(0.66, 0.85), (0.957, 0.85)])
-    arrow(ax, 0.957, 0.85, 0.957, 0.69)
+    # claim -> one bus -> three lanes
+    bus = 0.15
+    line(ax, [(0.135, c3), (bus, c3)])
+    line(ax, [(bus, c1), (bus, c2)])
+    for y in (c2, c3, c1):
+        arrow(ax, bus, y, col[0], y)
+    # gold tables (dashed): to the judge over the top, to the linker below the S3 row
+    top = 0.985
+    xj = col[0] + span2 * 0.85
+    line(ax, [(0.008, c1 + 0.12), (-0.002, c1 + 0.12), (-0.002, top), (xj, top)], ls="--")
+    arrow(ax, xj, top, xj, R2[0] + R2[1], ls="--")
+    yd = R3[0] - 0.06
+    xd = col[2] + W * 0.3
+    line(ax, [(0.0715, c1 + 0.18), (0.0715, yd), (xd, yd)], ls="--")
+    arrow(ax, xd, yd, xd, R3[0], ls="--")
+    # S2 chain -> verdict
+    arrow(ax, col[1] + W, c2, col[2], c2)
+    line(ax, [(col[3] + W, c2), (vx, c2)])
+    arrow(ax, vx, c2, vx, R3[0] + R3[1] + 0.06)
     # S3 chain
-    for x0, x1 in [(0.29, 0.315), (0.455, 0.48), (0.61, 0.635), (0.765, 0.79), (0.89, 0.915)]:
-        arrow(ax, x0, 0.525, x1, 0.525)
-    # S1 -> linker
-    line(ax, [(0.45, 0.155), (0.575, 0.155)])
-    arrow(ax, 0.575, 0.155, 0.575, 0.42)
+    for k in range(4):
+        arrow(ax, col[k] + W, c3, col[k + 1], c3)
+    arrow(ax, col[4] + W, c3, VX, c3)
+    # S1 -> linker, entering right of the dashed table input
+    xr = col[2] + W * 0.7
+    line(ax, [(col[1] + W, c1), (xr, c1)])
+    arrow(ax, xr, c1, xr, R3[0])
 
-    ax.text(0.16, 0.015, "Orange: proposed components (small fine-tuned parser; symbolic scope checks with "
-            "abstention).  Blue: selective-prediction control for the judge.  Dashed: gold tables.",
-            fontsize=8, color="#495057")
+    ax.text(0.02, 0.005, "Orange: proposed components (small fine-tuned parser; symbolic scope checks with abstention).  "
+            "Blue: selective-prediction control for the judge.  Dashed: gold tables.", fontsize=7.6, color="#495057")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fig.savefig(OUT + ".png", dpi=250, bbox_inches="tight", metadata={"Software": None})
