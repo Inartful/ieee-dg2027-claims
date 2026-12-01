@@ -84,7 +84,7 @@ $$V(\hat c, T_d) = \begin{cases} \text{abstain}, & \text{flag}_{\text{norm}} \lo
 
 Before any test prediction, prompts, item lists, the writer brief, model files and the analysis plan were fixed and their SHA-256 hashes committed to the repository. A hash is a fingerprint of a file: anyone can recompute it and confirm that nothing was changed after the results were known. TEST was scored once; thresholds and hyper-parameters were chosen on DEV. The protocols were not deposited in an external registry.
 
-Inference used llama.cpp b12282 on an RTX 4060 Ti (16 GB) at temperature 0, seed 42, with the reasoning mode off. LoRA (rank 16, $\alpha$ = 32, 3 epochs, learning rate $2\cdot10^{-4}$) was trained for Qwen3-0.6B and 1.7B in PyTorch on 3,200 synthetic parser examples from non-TEST tables; a leak check found zero overlap with TEST papers, measurement identifiers and sentences. Code, data, predictions and a script that recomputes every number in the tables are in the accompanying repository.
+Inference used llama.cpp b12282 on an RTX 4060 Ti (16 GB) at temperature 0, seed 42, with the reasoning mode off. LoRA (rank 16, $\alpha$ = 32, 3 epochs, learning rate $2\cdot10^{-4}$) was trained for Qwen3-0.6B and 1.7B in PyTorch on 3,200 synthetic parser examples from non-TEST tables; a leak check found zero overlap with TEST papers, measurement identifiers and sentences. Code, data, all system predictions and a script that recomputes every number in Tables I–IV are available at https://github.com/inartful/ieee-dg2027-claims.
 
 ## IV. Benchmark
 
