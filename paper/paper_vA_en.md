@@ -1,7 +1,7 @@
 # LLM Judges Versus Neuro-Symbolic Verification of Numeric Claims Against Scientific Tables: Scale, Calibration, and Small-Parser Fine-Tuning
 
 **I. D. Korlyakov**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | ilia.korlyakov@gmail.com, ORCID 0009-0008-2099-1661  
-**A. A. Sharipbay**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | -  
+**A. A. Sharipbay**, L. N. Gumilyov Eurasian National University, Astana, Kazakhstan | ORCID 0000-0001-5334-1253  
 
 ---
 
@@ -96,7 +96,7 @@ Items are split by paper: DEV has 4 papers and 134 items, TEST 8 papers and 410 
 
 ### A. Scale (RQ1): Judges Are Unstable, the Verifier Is Not
 
-Table I is split by quantization; within each group the best value of each column is in bold. The judge columns vary widely: within 8-bit alone, recall ranges from 0.0 to 70.0 percent, and the model with the highest recall also has the highest FAR. The verifier columns are nearly constant: recall 68.1 to 73.8 percent and FAR 2.5 to 3.1 percent across all nine runs. The 1.7B, 4B, Qwen2.5-7B and Gemma-3-12B judges trail their own verifiers by 31.9 to 71.9 recall points (Holm $p \le 7.6\cdot10^{-7}$), and both 8B judges raise more false alarms on $C \cup D$ than the verifier (Holm $p \le 1.2\cdot10^{-3}$). Quantization affects the judge, not the verifier: at 4-bit the 8B judge's false alarms on $D$ rise from 16.7 to 25.6 percent, while verifier verdicts stay identical on 97 to 99 percent of items. H1 is supported.
+Table I and Fig. 2 show one pattern. The judge columns change from model to model, and no judge is good on both sides: the one with the highest recall also has the highest false-alarm rate. The verifier columns barely move: whatever model parses, recall stays near 70 percent and false alarms near 3 percent. Every small or cross-family judge detects significantly fewer corrupted claims than its own verifier, and both 8B judges raise significantly more false alarms (Holm-corrected McNemar, $p \le 1.2\cdot10^{-3}$). Quantization to 4-bit also changes the judge (more false alarms on distractors), while 97 to 99 percent of verifier verdicts stay identical. H1 is supported.
 
 **TABLE I. TEST results by model (410 items, 8 papers), percent. Rec: recall on $X$; FAR: false alarms on $C$; FA $D$: false alarms on distractors; Unit: unit slips detected (of 44). Bold: best within the quantization group (not marked when all values are equal). 4-bit copies of Qwen3-4B and 8B are the quantization control. †: reference point, Section III-B.**
 
@@ -116,11 +116,11 @@ Table I is split by quantization; within each group the best value of each colum
 | $S_1$ / $S_{1g}$ † | 56.2 | 5.0 | 30.0 | 2.3 | 78.8 | 3.1 | 11.1 | 84.1 |
 
 ![Fig. 2. Scaling](fig1_scaling.png)  
-*Fig. 2. TEST recall on corrupted claims (a) and false alarms on consistent claims (b) for the seven main runs, with 95 percent document-level bootstrap intervals. Orange: judge; light blue: verifier; dark blue: the same parses re-scored with a linker written after TEST (diagnostic only, Section V-E).*
+*Fig. 2. Recall on corrupted claims (a) and false alarms on correct claims (b) for each model used as a judge (orange) and as the verifier's parser (blue), with 95 percent document-level bootstrap intervals. Dashed: regex + rules, reference point.*
 
 ### B. Calibration (RQ2): Confidence Gating Does Not Replace Symbolic Abstention
 
-Judge confidence does separate false alarms from correct answers within $C$ (AUROC 0.84 to 1.00, Table II), so gating removes false alarms. But every judge is overconfident (ECE 0.20 to 0.49) and least confident on corrupted claims, so gating discards true contradictions first. At the verifier's coverage the best judge keeps 56.9 percent recall against the verifier's 71.2 percent (Fig. 3); a threshold chosen on DEV also fails to transfer to TEST. For H2 the answer is therefore split: confidence ranks errors well, but it cannot match the verifier at equal coverage.
+Could a judge simply abstain when unsure? Its confidence does tell its false alarms from its correct answers (high AUROC in Table II), so gating removes false alarms. But judges are confident on almost everything (Fig. 3b) and least confident on corrupted claims, so gating discards true contradictions first. Answering as many items as the verifier, the best judge finds 56.9 percent of corrupted claims against the verifier's 71.2 percent (Fig. 3a). For H2 the answer is split: confidence ranks errors well, but it cannot match the verifier at equal coverage.
 
 **TABLE II. Selective prediction on TEST $C \cup X$ ($n$ = 320), judges gated at the verifier's coverage (71.9 percent). —: not defined. Qwen3-1.7B raised no false alarm on $C$, so AUROC has no negative class; the verifier gives no confidence score, so the confidence metrics do not apply to it.**
 
@@ -136,30 +136,30 @@ Judge confidence does separate false alarms from correct answers within $C$ (AUR
 | Verifier $S_3$ | **71.2 [54.7; 87.5]** | 4.4 | — | — | — |
 
 ![Fig. 3. Risk-coverage](fig2_risk_coverage.png)  
-*Fig. 3. (a) Risk–coverage of gated judges on TEST $C \cup X$; the diamond marks the verifier (71.9 percent coverage, 3.5 percent risk). (b) Reliability diagram (10 bins): points below the diagonal mean overconfidence.*
+*Fig. 3. (a) Share of errors among the items a gated judge answers, as it answers more items (TEST $C \cup X$); the diamond is the verifier. (b) Mean verdict confidence versus actual accuracy of each judge on answered items; the gap is the calibration error of Table II.*
 
 ### C. Fine-Tuning (RQ3): A 0.6B Parser Replaces an 8B Parser
 
-Table III compares parsers inside the same verifier; the column Δ gives the paired recall difference to the 8B parser with its 95 percent interval. LoRA lifts the 0.6B parser by 16.9 recall points over its zero-shot version and cuts its false alarms on $D$ from 13.3 to 1.1 percent ($p = 9.8\cdot10^{-4}$); removing distractors from the training data doubles them for the 1.7B parser, so the synthetic distractors teach the parser what is out of scope. Against the 8B parser the 0.6B LoRA parser is non-inferior, not better: the interval excludes a deficit larger than 7.4 points, with 13 times fewer parameters after under two hours of training. The 1.7B LoRA interval is too wide (−16.2 to +8.7) for the same conclusion. H3 is therefore partly supported: the gain over the same-size zero-shot parser holds, the gain over the 8B parser does not, and abstention stays at 28 percent.
+Table III compares parsers inside the same verifier; column Δ is the recall difference to the 8B parser with its 95 percent interval. Fine-tuning turns the weakest parser into a competitive one: the 0.6B model gains about 17 recall points and almost stops flagging out-of-scope numbers. Training the 1.7B parser without distractor examples doubles those false alarms, so the synthetic distractors teach the parser what is out of scope. Against the 8B parser the fine-tuned 0.6B parser is non-inferior, not better: its interval rules out a deficit of more than 7.4 points, at 13 times fewer parameters and under two hours of training. H3 is partly supported: the gain over the same-size zero-shot parser holds, the gain over the 8B parser does not, and abstention is unchanged.
 
-**TABLE III. Parsers inside the verifier on TEST (410 items). Δ: recall difference to the Qwen3-VL-8B parser, points [95 percent paired bootstrap CI]. Rows other than Qwen3-VL-8B ran in PyTorch (bfloat16). †: reference point.**
+**TABLE III. Qwen3 parsers inside the verifier on TEST (410 items), percent. Δ: recall difference to the Qwen3-VL-8B parser, points [95 percent paired bootstrap CI]. Rows other than VL-8B ran in PyTorch (bfloat16). †: reference point.**
 
 | Parser | Correct parses | Rec $X$ | Δ Rec $X$ [CI] | FAR $C$ | FA $D$ |
 |---|---|---|---|---|---|
-| Qwen3-VL-8B, prompted | 53.2 | 71.2 | 0 | 3.1 | **0.0** |
-| Qwen3-0.6B, zero-shot | 31.9 | 53.1 | −18.1 [−26.9; −8.5] | 1.9 | 13.3 |
-| **Qwen3-0.6B, LoRA** | **65.6** | **70.0** | **−1.2 [−7.4; 3.9]** | 2.5 | 1.1 |
-| Qwen3-1.7B, zero-shot | 52.4 | 74.4 | 3.1 [−3.1; 9.9] | 3.1 | 2.2 |
-| Qwen3-1.7B, LoRA | 69.8 | 69.4 | −1.9 [−16.2; 8.7] | 1.2 | 3.3 |
-| Qwen3-1.7B, LoRA, 25 % data | 69.5 | 66.9 | −4.4 [−18.1; 6.5] | 1.2 | 2.2 |
-| Qwen3-1.7B, LoRA, no distractors | 62.0 | 70.6 | −0.6 [−15.7; 10.5] | 1.2 | 6.7 |
-| Regex + rules ($S_{1g}$) † | — | 78.8 | 7.5 [0.7; 14.6] | 3.1 | 11.1 |
+| VL-8B, prompted | 53.2 | 71.2 | ref. | 3.1 | **0.0** |
+| 0.6B, zero-shot | 31.9 | 53.1 | −18.1 [−26.9; −8.5] | 1.9 | 13.3 |
+| **0.6B, LoRA** | **65.6** | **70.0** | **−1.2 [−7.4; 3.9]** | 2.5 | 1.1 |
+| 1.7B, zero-shot | 52.4 | 74.4 | 3.1 [−3.1; 9.9] | 3.1 | 2.2 |
+| 1.7B, LoRA | 69.8 | 69.4 | −1.9 [−16.2; 8.7] | 1.2 | 3.3 |
+| 1.7B, LoRA, 25 % | 69.5 | 66.9 | −4.4 [−18.1; 6.5] | 1.2 | 2.2 |
+| 1.7B, LoRA, no distr. | 62.0 | 70.6 | −0.6 [−15.7; 10.5] | 1.2 | 6.7 |
+| Regex + rules † | — | 78.8 | 7.5 [0.7; 14.6] | 3.1 | 11.1 |
 
 ### D. Real Sentences
 
 To test transfer beyond synthetic sentences we use 201 sentences quoted from nine further published papers (five Russian, two Kazakh, two English) outside the benchmark and the fine-tuning data. Every system ran once under a protocol frozen before the run. The first author then checked the tables and labels against page images without seeing any system output (agreement with the pre-annotation in 196 of 201 sentences; 3 left undecided and excluded). Table IV covers the 163 in-domain sentences, which contain 27 real contradictions between a paper's text and its own tables.
 
-Real prose is much harder for every system, yet the ranking of Section V-A holds. The 8B and 14B judges detect none of the 27 contradictions, and the Qwen3-8B judge flags 19.7 percent of correct sentences. The 0.6B LoRA verifier detects 8 (exact McNemar $p$ = 0.008 against the 8B judge) and, with the revised linker frozen before this run, flags 1.4 percent of correct sentences. On the ninth paper, whose analyte lies outside the knowledge base (20 sentences), the verifiers raise no false alarm, whereas the judges flag 20 to 30 percent of correct sentences. Most real contradictions concern value ranges, site rankings or norm exceedances rather than one value, and the 0.6B verifier abstains on 17 of the 27.
+Real prose is much harder for every system (Table IV), yet the ranking of Section V-A holds. The 8B and 14B judges find none of the 27 real contradictions; the fine-tuned 0.6B verifier finds 8 ($p$ = 0.008 against the 8B judge) and, with the revised linker, rarely flags a correct sentence. On the ninth paper, whose substance is outside the knowledge base, the verifiers raise no false alarm, while every judge flags some correct sentences. Most real contradictions concern ranges, site rankings or norm exceedances rather than one value, and on these the verifier mostly abstains.
 
 **TABLE IV. Real sentences from nine unseen papers: 163 in-domain items (71 $C$, 27 $X$, 65 $D$), author labels. Percent; Rec $X$ with the number detected and a 95 percent bootstrap CI over 8 papers. Rev.: revised linker, frozen before the run. †: reference point.**
 
@@ -176,9 +176,9 @@ Real prose is much harder for every system, yet the ranking of Section V-A holds
 
 ### E. What the Verifier Buys
 
-The verifier does not find many more errors than the best judge; its value is that it is predictable and cheap to check. Against the most sensitive judge (Qwen3-VL-8B) it raises five times fewer false alarms on correct claims (3.1 versus 15.6 percent), finds three times more unit slips (79.5 versus 25.0 percent), keeps the same quality on every model from 0.6B to 14B, and points each flag to one table cell. It pays with abstention: it declines about 28 percent of $C$ and $X$ items, and its strict accuracy is lower than that judge's (76.1 versus 81.7 percent). The regex extractor with the same rules reaches higher recall (78.8 percent) at 11.1 percent false alarms on distractors, partly because its dictionary was built with knowledge of TEST.
+The verifier does not find many more errors than the best judge; its value is that it is predictable and cheap to check. Against the most sensitive judge it raises five times fewer false alarms on correct claims, finds three times more unit slips, keeps the same quality on every model from 0.6B to 14B, and points each flag to one table cell. It pays with abstention: it declines more than a quarter of in-scope claims, so its strict accuracy is lower than that judge's. The regex extractor with the same rules has higher recall but more false alarms on distractors, partly because its dictionary was built with knowledge of TEST.
 
-These patterns agree with prior work. SciTabAlign finds correct verdicts grounded in the wrong cells [2], and the SciTab error audit attributes half of the errors to grounding [6]; in our verifier, too, the remaining errors are linking errors, not language errors. A linker written after TEST, re-scoring the same cached parses, lifts all seven parsers to 88 to 92 percent recall at unchanged FAR; because it was built after seeing TEST errors, we treat it as a diagnostic only.
+These patterns agree with prior work. SciTabAlign finds correct verdicts grounded in the wrong cells [2], and the SciTab error audit attributes half of the errors to grounding [6]; in our verifier, too, the remaining errors are linking errors, not language errors. A revised linker written after TEST lifts all seven parsers to about 90 percent recall on the same cached parses; since it was built after seeing TEST errors, we treat it as a diagnostic, and on the real sentences, where it was frozen in advance, it mainly lowers false alarms.
 
 ## VI. Threats to Validity
 

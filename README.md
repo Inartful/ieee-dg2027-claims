@@ -37,6 +37,7 @@ those verdicts, plus exact McNemar tests as formulas (SUMPRODUCT + BINOMDIST).
 | p-values quoted in Sections V-A–V-C | same | `src/metrics.py: paired, mcnemar_exact` |
 | "Correct parses" column of Table III | `pipeline_outputs/parse_accuracy.csv` (not recomputed: needs the knowledge-base lexicons) | `pipeline/claims_bench_finetune.py` |
 | Fig. 1 (architecture) | — | `pipeline/plot_arch_vA.py` (matplotlib) |
+| Figs. 2–3 (scale; risk–coverage and confidence vs accuracy) | thesis-repository result files (`results_scaling_test.json`, `selective/`) | `pipeline/plot_vA_results.py` (matplotlib) |
 
 ## Contents
 
