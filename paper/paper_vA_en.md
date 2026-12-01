@@ -142,11 +142,11 @@ Could a judge simply abstain when unsure? Its confidence does tell its false ala
 
 Table III compares parsers inside the same verifier; column Δ is the recall difference to the 8B parser with its 95 percent interval. Fine-tuning turns the weakest parser into a competitive one: the 0.6B model gains about 17 recall points and almost stops flagging out-of-scope numbers. Training the 1.7B parser without distractor examples doubles those false alarms, so the synthetic distractors teach the parser what is out of scope. Against the 8B parser the fine-tuned 0.6B parser is non-inferior, not better: its interval rules out a deficit of more than 7.4 points, at 13 times fewer parameters and under two hours of training. H3 is partly supported: the gain over the same-size zero-shot parser holds, the gain over the 8B parser does not, and abstention is unchanged.
 
-**TABLE III. Qwen3 parsers inside the verifier on TEST (410 items), percent. Δ: recall difference to the Qwen3-VL-8B parser, points [95 percent paired bootstrap CI]. Rows other than VL-8B ran in PyTorch (bfloat16). †: reference point.**
+**TABLE III. Qwen3 parsers inside the verifier on TEST (410 items), percent. Δ: recall difference to the Qwen3-VL-8B parser, points [95 percent paired bootstrap CI]. Rows other than VL-8B ran in PyTorch (bfloat16). Bold: the proposed fine-tuned parser. †: reference point.**
 
 | Parser | Correct parses | Rec $X$ | Δ Rec $X$ [CI] | FAR $C$ | FA $D$ |
 |---|---|---|---|---|---|
-| VL-8B, prompted | 53.2 | 71.2 | ref. | 3.1 | **0.0** |
+| VL-8B, prompted | 53.2 | 71.2 | ref. | 3.1 | 0.0 |
 | 0.6B, zero-shot | 31.9 | 53.1 | −18.1 [−26.9; −8.5] | 1.9 | 13.3 |
 | **0.6B, LoRA** | **65.6** | **70.0** | **−1.2 [−7.4; 3.9]** | 2.5 | 1.1 |
 | 1.7B, zero-shot | 52.4 | 74.4 | 3.1 [−3.1; 9.9] | 3.1 | 2.2 |
@@ -155,13 +155,7 @@ Table III compares parsers inside the same verifier; column Δ is the recall dif
 | 1.7B, LoRA, no distr. | 62.0 | 70.6 | −0.6 [−15.7; 10.5] | 1.2 | 6.7 |
 | Regex + rules † | — | 78.8 | 7.5 [0.7; 14.6] | 3.1 | 11.1 |
 
-### D. Real Sentences
-
-To test transfer beyond synthetic sentences we use 201 sentences quoted from nine further published papers (five Russian, two Kazakh, two English) outside the benchmark and the fine-tuning data. Every system ran once under a protocol frozen before the run. The first author then checked the tables and labels against page images without seeing any system output (agreement with the pre-annotation in 196 of 201 sentences; 3 left undecided and excluded). Table IV covers the 163 in-domain sentences, which contain 27 real contradictions between a paper's text and its own tables.
-
-Real prose is much harder for every system (Table IV), yet the ranking of Section V-A holds. The 8B and 14B judges find none of the 27 real contradictions; the fine-tuned 0.6B verifier finds 8 ($p$ = 0.008 against the 8B judge) and, with the revised linker, rarely flags a correct sentence. On the ninth paper, whose substance is outside the knowledge base, the verifiers raise no false alarm, while every judge flags some correct sentences. Most real contradictions concern ranges, site rankings or norm exceedances rather than one value, and on these the verifier mostly abstains.
-
-**TABLE IV. Real sentences from nine unseen papers: 163 in-domain items (71 $C$, 27 $X$, 65 $D$), author labels. Percent; Rec $X$ with the number detected and a 95 percent bootstrap CI over 8 papers. Rev.: revised linker, frozen before the run. †: reference point.**
+**TABLE IV. Real sentences from nine unseen papers: 163 in-domain items (71 $C$, 27 $X$, 65 $D$), author labels. Percent; Rec $X$ with the number detected and a 95 percent bootstrap CI over 8 papers. Rev.: revised linker, frozen before the run. Bold: best value in each column. †: reference point.**
 
 | System | Rec $X$ (of 27) [CI] | FAR $C$ | FA $D$ |
 |---|---|---|---|
@@ -173,6 +167,12 @@ Real prose is much harder for every system (Table IV), yet the ranking of Sectio
 | Verifier, 0.6B LoRA | **29.6 (8)** [8.3; 41.3] | 7.0 | 15.4 |
 | Verifier, 0.6B LoRA, rev. | **29.6 (8)** [0.0; 43.8] | **1.4** | 15.4 |
 | Regex + rules ($S_{1g}$) † | 22.2 (6) [0.0; 40.9] | 7.0 | 13.8 |
+
+### D. Real Sentences
+
+To test transfer beyond synthetic sentences we use 201 sentences quoted from nine further published papers (five Russian, two Kazakh, two English) outside the benchmark and the fine-tuning data. Every system ran once under a protocol frozen before the run. The first author then checked the tables and labels against page images without seeing any system output (agreement with the pre-annotation in 196 of 201 sentences; 3 left undecided and excluded). Table IV covers the 163 in-domain sentences, which contain 27 real contradictions between a paper's text and its own tables.
+
+Real prose is much harder for every system (Table IV), yet the ranking of Section V-A holds. The 8B and 14B judges find none of the 27 real contradictions; the fine-tuned 0.6B verifier finds 8 ($p$ = 0.008 against the 8B judge) and, with the revised linker, rarely flags a correct sentence. On the ninth paper, whose substance is outside the knowledge base, the verifiers raise no false alarm, while every judge flags some correct sentences. Most real contradictions concern ranges, site rankings or norm exceedances rather than one value, and on these the verifier mostly abstains.
 
 ### E. What the Verifier Buys
 

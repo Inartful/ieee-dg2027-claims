@@ -22,9 +22,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "experiment", "claims_bench")
 OUT = os.path.join(ROOT, "docs", "ieee_dg2027")
 JUDGE, VERIF, REF = "#d55e00", "#0072b2", "#6c757d"
-MODELS = [("qwen3-1.7b", "Qwen3\n1.7B"), ("qwen3-4b", "Qwen3\n4B"), ("qwen2.5-7b", "Qwen2.5\n7B*"),
-          ("qwen3-8b", "Qwen3\n8B"), ("qwen3-vl-8b", "Qwen3-\nVL-8B"), ("gemma3-12b", "Gemma-3\n12B*"),
-          ("qwen3-14b", "Qwen3\n14B*")]
+MODELS = [("qwen3-1.7b", "Q3\n1.7B"), ("qwen3-4b", "Q3\n4B"), ("qwen2.5-7b", "Q2.5\n7B*"),
+          ("qwen3-8b", "Q3\n8B"), ("qwen3-vl-8b", "Q3-VL\n8B"), ("gemma3-12b", "G3\n12B*"),
+          ("qwen3-14b", "Q3\n14B*")]
 MIN_BIN = 10  # reliability bins with fewer answers are not drawn
 GATED = [("qwen3-vl-8b", "Qwen3-VL-8B", "-"), ("qwen3-14b", "Qwen3-14B", "--"), ("qwen3-8b", "Qwen3-8B", "-."),
          ("gemma3-12b", "Gemma-3-12B", ":")]
@@ -47,10 +47,10 @@ def scaling():
     rs = json.load(open(os.path.join(B, "scaling", "results_scaling_test.json"), encoding="utf-8"))["systems"]
     # the 8B anchor is reported from its original frozen runs, as in Table I
     key = {("s2", "qwen3-vl-8b"): "llm_judge", ("s3", "qwen3-vl-8b"): "hybrid"}
-    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.5))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.6))
     xs = list(range(len(MODELS)))
-    for ax, metric, title, ymax in ((axes[0], "recall_X", "(a) Corrupted claims detected (recall on X)", 100),
-                                    (axes[1], "far_C", "(b) Correct claims flagged (false alarms on C)", 30)):
+    for ax, metric, title, ymax in ((axes[0], "recall_X", "(a) Corrupted claims detected (recall)", 100),
+                                    (axes[1], "far_C", "(b) Correct claims flagged (FAR)", 30)):
         for role, color, marker, dx, label in (("s2", JUDGE, "o", -0.12, "Direct judge $S_2$"),
                                                ("s3", VERIF, "s", 0.12, "Verifier $S_3$")):
             ys, lo, hi = [], [], []
@@ -69,13 +69,13 @@ def scaling():
         ax.set_ylim(0, ymax)
         ax.set_xlim(-0.5, len(MODELS) - 0.5)
         ax.set_ylabel("percent")
-        ax.set_xlabel("* 4-bit; others 8-bit", fontsize=8.6, color=REF, loc="right")
+        ax.set_xlabel("Q3 Qwen3, Q2.5 Qwen2.5, G3 Gemma-3; * 4-bit", fontsize=8, color=REF)
         ax.set_title(title, loc="left")
         ax.grid(axis="y", color="#e4e8ee", lw=0.8)
         ax.set_axisbelow(True)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.07))
-    fig.tight_layout(w_pad=2.5)
+    fig.tight_layout(w_pad=1.5)
     save(fig, "fig1_scaling")
 
 
@@ -88,7 +88,7 @@ def risk_coverage():
     curves = read_semi(os.path.join(B, "selective", "risk_coverage_curves.csv"))
     bins = read_semi(os.path.join(B, "selective", "reliability_bins.csv"))
     hb = json.load(open(os.path.join(B, "selective", "risk_coverage.json"), encoding="utf-8"))["hybrid_baseline"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.0, 3.6))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 2.6))
     for (m, label, ls), col in zip(GATED, GATED_COLORS):
         pts = sorted((float(r["coverage_total"]), float(r["risk"])) for r in curves
                      if r["model_key"] == m and r["subset"] == "C_or_X")
@@ -99,14 +99,15 @@ def risk_coverage():
     risk = 100 * (hb["fa_c"] + hb["answered_x"] - rs["hybrid"]["recall_X"]["k"]) / hb["answered_cx"]
     a.axvline(cov, color=VERIF, lw=0.8, ls=":")
     a.plot([cov], [risk], marker="D", color=VERIF, ms=8, zorder=5, label="Verifier $S_3$")
-    a.annotate(f"verifier:\n{cov:.1f}% coverage,\n{risk:.1f}% risk", (cov, risk), xytext=(cov + 4, risk + 1),
-               color=VERIF, fontsize=8.6, va="bottom")
+    a.annotate(f"verifier: {cov:.1f}%,\nrisk {risk:.1f}%", (cov, risk), xytext=(cov + 3, 0.6),
+               color=VERIF, fontsize=8, va="bottom")
     a.set_xlim(0, 100)
     a.set_ylim(0, 45)
-    a.set_xlabel("coverage of C and X items answered (%)")
-    a.set_ylabel("errors among answered (%)")
-    a.set_title("(a) Risk–coverage of confidence-gated judges", loc="left")
-    a.legend(loc="upper left", frameon=False)
+    a.set_xlabel("C and X items answered (%)")
+    a.set_ylabel("errors (%)")
+    a.set_title("(a) Risk–coverage of gated judges", loc="left")
+    a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.3), ncol=3, frameon=False, fontsize=8,
+             handlelength=2.2, columnspacing=1.0)
     # (b) mean confidence versus actual accuracy over all answered C and X items (count-weighted over the bins)
     names, conf, acc = [], [], []
     for m, label, _ in GATED:
@@ -125,9 +126,9 @@ def risk_coverage():
     b.set_yticklabels(names)
     b.set_xlim(0, 110)
     b.set_xticks([0, 20, 40, 60, 80, 100])
-    b.set_xlabel("percent of answered C and X items")
-    b.set_title("(b) Judges are more confident than accurate", loc="left")
-    b.legend(loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, frameon=False)
+    b.set_xlabel("percent of answered items")
+    b.set_title("(b) Confidence vs. accuracy", loc="left")
+    b.legend(loc="upper center", bbox_to_anchor=(0.45, -0.3), ncol=2, frameon=False, fontsize=8)
     a.grid(color="#e4e8ee", lw=0.8)
     b.grid(axis="x", color="#e4e8ee", lw=0.8)
     for ax in (a, b):

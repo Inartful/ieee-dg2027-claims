@@ -22,7 +22,7 @@ EDGE = "#343a40"
 NEWEDGE = "#d9480f"
 
 
-def box(ax, x, y, w, h, text, fc=GREY, ec=EDGE, lw=1.0, fs=8.3, bold=False):
+def box(ax, x, y, w, h, text, fc=GREY, ec=EDGE, lw=1.0, fs=7.6, bold=False):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.004,rounding_size=0.008",
                                 fc=fc, ec=ec, lw=lw))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs,
@@ -42,48 +42,48 @@ def line(ax, pts, color=EDGE, ls="-"):
 def main():
     plt.rcParams["font.family"] = "DejaVu Sans"
     plt.rcParams["svg.hashsalt"] = "vA"
-    fig, ax = plt.subplots(figsize=(12.0, 4.4))
+    # printed at 166 mm (6.5 in): an 8.6 in canvas keeps 8 pt box text at about 6 pt in print
+    fig, ax = plt.subplots(figsize=(8.6, 3.3))
     ax.set_xlim(-0.005, 1.005)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
     # one column grid for all lanes: five columns of width W with gap G; verdict on the right
-    W, G, X0 = 0.125, 0.022, 0.165
+    W, G, X0 = 0.12, 0.02, 0.165
     col = [X0 + k * (W + G) for k in range(5)]
     span2 = 2 * W + G  # a box spanning two columns
     R2, R3, R1 = (0.78, 0.14), (0.42, 0.21), (0.08, 0.14)  # (y, height) of the S2, S3, S1 rows
     c2, c3, c1 = R2[0] + R2[1] / 2, R3[0] + R3[1] / 2, R1[0] + R1[1] / 2
-    VX, VW = col[4] + W + 0.025, 0.085
+    VX, VW = col[4] + W + 0.02, 0.115
     vx = VX + VW / 2
 
     # inputs, centred on the S3 row and on the S1 row
-    box(ax, 0.008, c3 - 0.09, 0.127, 0.18, "Claim sentence $x$\n(Russian,\nlabel-blind)", fc="white", bold=True)
-    box(ax, 0.008, c1 - 0.07, 0.127, 0.25, "Gold tables $T_d$\ncells with\nprovenance\n(paper, table,\nrow, column)",
-        fc="white", bold=True)
+    box(ax, 0.008, c3 - 0.09, 0.127, 0.18, "Claim\nsentence $x$\n(Russian)", fc="white", bold=True)
+    box(ax, 0.008, c1 - 0.07, 0.127, 0.25, "Gold tables\n$T_d$, cells\nwith\nprovenance", fc="white", bold=True)
 
     # lane S2: direct judge
-    ax.text(col[0], R2[0] + R2[1] + 0.025, "$S_2$: direct LLM judge (baseline)", fontsize=8.5, style="italic")
-    box(ax, col[0], R2[0], span2, R2[1], "LLM judge (1.7B-14B)\nsentence + linearised tables\n+ frozen checklist")
+    ax.text(col[0], R2[0] + R2[1] + 0.025, "$S_2$: direct LLM judge (baseline)", fontsize=8.3, style="italic")
+    box(ax, col[0], R2[0], span2, R2[1], "LLM judge (1.7B-14B)\nsentence + tables\n+ frozen checklist")
     box(ax, col[2], R2[0], span2, R2[1], "Confidence gate (RQ2)\n$s(x)=\\max(p_{cons},p_{contra})\\geq\\tau$", fc=BLUE)
 
     # lane S3: proposed verifier
-    ax.text(col[0], R3[0] + R3[1] + 0.025, "$S_3$: neuro-symbolic verifier (proposed)", fontsize=8.5, style="italic",
+    ax.text(col[0], R3[0] + R3[1] + 0.025, "$S_3$: neuro-symbolic verifier (proposed)", fontsize=8.3, style="italic",
             color=NEWEDGE)
-    texts = ["Parser LLM\n(sees no table)\nprompted 0.6B-14B\nor LoRA 0.6B (RQ3)",
-             "Claim tuple $\\hat c$\nanalyte, values,\nunit, kind,\nwater body, site,\nyears, flags",
-             "Symbolic linker\nontology id,\nunit conversion,\ncell selection $M$",
-             "Scope checks\nnorm, citation,\nother object, year\n$\\Rightarrow$ abstain",
-             "Value check\n$|v_c-v'|\\leq\\epsilon(v_c)$"]
+    texts = ["Parser LLM\n(no table)\n0.6B-14B, or\nLoRA 0.6B",
+             "Claim tuple $\\hat c$\nanalyte, value,\nunit, site,\nyears, flags",
+             "Symbolic\nlinker\nontology id,\nunits, cells $M$",
+             "Scope checks\nnorm, citation,\nother object\n$\\Rightarrow$ abstain",
+             "Value check\n$|v_c-v'|$\n$\\leq\\epsilon(v_c)$"]
     styles = [dict(fc=NEW, ec=NEWEDGE, lw=1.5), dict(fc="white"), {}, dict(fc=NEW, ec=NEWEDGE, lw=1.5), {}]
     for x, tx, st in zip(col, texts, styles):
         box(ax, x, R3[0], W, R3[1], tx, **st)
 
     # lane S1: rules
-    ax.text(col[0], R1[0] + R1[1] + 0.025, "$S_1$ / $S_{1g}$: rule-based baselines", fontsize=8.5, style="italic")
+    ax.text(col[0], R1[0] + R1[1] + 0.025, "$S_1$ / $S_{1g}$: rule-based baselines", fontsize=8.3, style="italic")
     box(ax, col[0], R1[0], span2, R1[1], "Regex extractor\n(50-substance dictionary,\nnorm / citation / year filters)")
 
     # output
-    box(ax, VX, R3[0] - 0.06, VW, R3[1] + 0.12, "Verdict\nconsistent\ncontradicts\nabstain\n+ matched\ncell",
+    box(ax, VX, R3[0] - 0.06, VW, R3[1] + 0.12, "Verdict\nconsistent\ncontradicts\nabstain\n+ cell",
         fc="white", bold=True)
 
     # claim -> one bus -> three lanes
@@ -114,8 +114,8 @@ def main():
     line(ax, [(col[1] + W, c1), (xr, c1)])
     arrow(ax, xr, c1, xr, R3[0])
 
-    ax.text(0.02, 0.005, "Orange: proposed components (small fine-tuned parser; symbolic scope checks with abstention).  "
-            "Blue: selective-prediction control for the judge.  Dashed: gold tables.", fontsize=7.6, color="#495057")
+    ax.text(0.02, 0.0, "Orange: proposed components.  Blue: confidence gate for the judge.  Dashed: gold tables.",
+            fontsize=7.8, color="#495057")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fig.savefig(OUT + ".png", dpi=250, bbox_inches="tight", metadata={"Software": None})
